@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-version="dom-25.12-v24" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="../assets/rs-news-sans.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
+<html data-version="dom-25.12-v25" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="../assets/rs-news-sans.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
 <script>
 const tgParams=new URLSearchParams(location.hash.slice(1))
 const inTelegram=tgParams.has('tgWebAppVersion')||tgParams.has('tgWebAppData')||tgParams.has('tgWebAppPlatform')||!!window.TelegramWebviewProxy||!!window.Telegram?.WebApp?.initData
@@ -897,8 +897,6 @@ footer .demo{width:100%;display:flex;font-size:13px;justify-content:space-betwee
 .footnote{margin:10px 0;font-size:13px;color:#265352}
 #factArt{display:block;margin:12px auto 0;width:min(100%,46vh)}
 #factArt img{display:block;width:100%;border-radius:6px}
-#page.zoom #grafSheet{width:min(100%,720px)}
-#page.zoom #factArt{width:100%}
 #grafSheet.facts .actions,#grafSheet.results .wide{margin-top:7px}
 #grafSheet details{font-size:14px;line-height:1.27}
 #grafSheet details p{font-size:14px}
@@ -1068,7 +1066,6 @@ body{
 #grafSheet.facts .actions .shareFact{flex:1.15}
 #grafSheet.facts .actions .ui{font-size:clamp(13px,3.8vw,15px)}
 #page #factArt{width:min(100%,40dvh);margin-top:9px;cursor:zoom-in}
-#page.zoom #factArt{width:100%;cursor:zoom-out}
 .footnote{margin:2px 0}
 .footnote a{min-height:36px;display:flex;align-items:center}
 #page .putAway{display:grid;place-items:center;border-radius:8px;background:#edeadd;color:#4a6c58;font-size:17px;border:1px dashed #c7c8b6}
@@ -1325,14 +1322,6 @@ body{
  #page #grafSheet.game[data-floor="1"] .ingredients span{padding:4px 6px}
  #page #grafSheet.game[data-floor="5"] #field{max-width:35dvh}
 }
-#page.zoom #factArt{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#625c51 #e6ddce;touch-action:pan-x pan-y pinch-zoom}
-#page.zoom #factArt:active{transform:none}
-#page.zoom #factArt img{min-width:min(150%,520px);-webkit-user-drag:none}
-#page #grafSheet .panTip{display:none}
-@media(max-width:580px){
- #page.zoom #grafSheet .panTip{display:block;margin:10px 0 6px;scroll-margin-top:10px;font-size:13px;color:#4b4340;line-height:1.25;text-align:center}
- #page.zoom #factArt{margin-top:0}
-}
 @media(max-width:359px){#page #grafSheet .resultArt{margin-inline:-6px}}
 
 /* Edge navigation uses only horizontal gestures outside the play area. */
@@ -1402,9 +1391,7 @@ body.roofG #top .lightStar{border:none;background:radial-gradient(circle,#ffe478
 #shareDialog .actions{margin-top:14px}
 #shared:empty{display:none}
 #page:not(.zoom) #factArt,#page #factArt{width:100%;text-align:left;overflow:hidden;border-radius:10px}
-#page.zoom #factArt{overflow-x:auto}
 #factArt #reportText{container-type:inline-size;display:block;width:100%}
-#page.zoom #reportText{min-width:min(153%,530px)}
 #factArt .report{display:block;background:white;border-radius:9px;overflow:hidden;border:1px solid #dfdbd1;color:#142f48;text-align:left;font:normal 14px/1.26 var(--rs-stack);letter-spacing:0}
 #factArt :where(.report span){display:block}
 #factArt .picture svg{display:block;width:100%;height:auto}
@@ -1881,7 +1868,7 @@ body.roofG #tools #week{display:none}
 #page #grafSheet.game.snug .lowerNav{margin-top:6px}
 #page #grafSheet.game.snug{padding-block:10px}
 #page #grafSheet .signal{background:var(--navy);font-size:var(--label);color:var(--cream)}
-#page #grafSheet .panTip,#toast{font-size:var(--label)}
+#toast{font-size:var(--label)}
 #house .window .date,#house .window .windowPlay,#house .level .plaque{font-size:var(--small);font-weight:700}
 #house .window .date small{font-size:inherit}
 #house .window .windowPlay{background:var(--warm);color:var(--navy)}
@@ -2022,6 +2009,38 @@ header b,header.guiding b,#page #grafSheet.intro .guideCopy h1,#page #grafSheet 
 .tgApp header #date{font-size:16px;font-weight:400}
 
 #page #grafSheet #factArt img.dailyPlate{height:auto;min-width:0;border-radius:0}
+/* Keep each day's plate in normal document flow, including in short webviews. */
+#page #grafSheet.facts #factArt{width:100%;max-width:none;display:block;margin:12px 0 0;touch-action:pan-y pinch-zoom;transform:none;cursor:zoom-in}
+#page #grafSheet.facts .lowerNav{position:static}
+#page #grafSheet.facts .actions{margin-top:12px}
+#artViewer{
+ position:fixed;inset:0;margin:0;width:100%;max-width:none;
+ height:100%;height:min(100dvh,var(--tg-viewport-height,100dvh),var(--visible-height,100dvh));max-height:none;
+ padding:0 0 max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px),var(--tg-content-safe-area-inset-bottom,0px));
+ border:none;overflow:hidden;background:#0b1d2d;color:var(--cream);font:400 16px/1.2 var(--rs-stack)
+}
+#artViewer::backdrop{background:#0b1d2d}
+#artViewer[open]{display:flex;flex-direction:column}
+#artViewer .artTools{display:flex;align-items:center;gap:8px;flex:none;padding: max(6px,env(safe-area-inset-top,0px),var(--tg-content-safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) 6px max(14px,env(safe-area-inset-left,0px))}
+#artDate{margin-right:auto;white-space:nowrap}
+#artViewer .artScale{display:flex;align-items:center;background:#20374b;border-radius:24px}
+#artViewer button{height:44px;min-width:44px;display:grid;place-items:center;color:inherit;border-radius:22px}
+#artViewer button:disabled{opacity:.35;cursor:default}
+#artViewer button:focus-visible,#artStage:focus-visible{outline:2px solid #ffd882;outline-offset:-2px}
+#artViewer .artTools svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+#artReset{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;width:48px}
+#artClose{background:#20374b}
+@media(hover:hover){#artViewer button:enabled:hover{background:#365066}}
+@media(max-width:340px){#artDate{font-size:14px}}
+@media(max-width:300px){#artDate{display:none}#artViewer .artTools{justify-content:space-between}}
+#artStage{flex:1;min-height:0;display:flex;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#748697 #0b1d2d;overflow-anchor:none}
+#artSurface{
+ flex:none;align-self:flex-start;margin:auto;cursor:zoom-in;touch-action:none;user-select:none;-webkit-user-select:none;
+ width:calc(min(100%,max(560px,80dvh - 52px)) * var(--scale,1))
+}
+#artSurface.magnified{cursor:zoom-out}
+#artSurface.panning{cursor:grabbing}
+#artSurface .dailyPlate,#artSurface .dailyPlate>svg{display:block;width:100%;height:auto;pointer-events:none;border-radius:0}
 </style>
 <svg id="paperLibrary" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><image id="print-supper" width="432" height="540" href="../assets/supper.png"/><image id="print-night" width="1200" height="800" preserveAspectRatio="none" href="../assets/night.webp"/><image id="print-suite" width="1254" height="1254" href="../assets/suite.webp"/><image id="print-cats" width="1774" height="887" href="../assets/cats.webp"/><image id="print-opening" width="1774" height="887" href="../assets/opening.webp"/><image id="print-guideCall" width="1254" height="1254" href="../assets/guideCall.webp"/><image id="print-rooms" width="1254" height="1254" href="../assets/rooms.webp"/><image id="print-tree" width="1354" height="1161" href="../assets/tree.webp"/><image id="print-still" width="1254" height="1254" href="../assets/still.webp"/><image id="print-foyer" width="1774" height="887" href="../assets/foyer.webp"/><image id="print-doubles" width="1774" height="887" href="../assets/doubles.webp"/><radialGradient id="jewel0" cx="66%" cy="28%" r=".79"><stop stop-color="#ff9873"/><stop offset="58%" stop-color="#ed4530"/><stop offset="1" stop-color="#931c2a"/></radialGradient><radialGradient id="jewel1" cx="66%" cy="28%" r=".79"><stop stop-color="#fff089"/><stop offset="58%" stop-color="#ffc13d"/><stop offset="1" stop-color="#cd650e"/></radialGradient><radialGradient id="jewel2" cx="66%" cy="28%" r=".79"><stop stop-color="#89c8e5"/><stop offset="58%" stop-color="#3077bf"/><stop offset="1" stop-color="#13345d"/></radialGradient><pattern id="fleck" width="96" height="96" patternUnits="userSpaceOnUse"><image id="grainTile" width="96" height="96"/></pattern></defs></svg>
 <header class="guiding"><div><b>Кот Граф и Новый год</b><small id="date"></small></div><svg width="51" height="34" viewBox="0 0 51 34" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -2046,6 +2065,20 @@ header b,header.guiding b,#page #grafSheet.intro .guideCopy h1,#page #grafSheet 
 <button class="utility" id="week">Альбом</button><button class="utility" type="button" id="audio" aria-label="Выключить звук"></button></div>
 <output id="toast" hidden aria-live="polite"></output><div id="page" tabindex="-1" hidden><div id="grafSheet"></div></div></main>
 <audio id="grafTune" hidden loop playsinline preload="auto" src="../assets/theme.mp3"></audio>
+<dialog id="artViewer" aria-label="Просмотр инфографики">
+ <div class="artTools">
+  <span id="artDate"></span>
+  <div class="artScale">
+   <button type="button" id="artMinus" aria-label="Уменьшить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+   <button type="button" id="artReset" aria-label="Исходный размер" title="Исходный размер">100%</button>
+   <button type="button" id="artPlus" aria-label="Увеличить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+  </div>
+  <button type="button" id="artClose" aria-label="Закрыть просмотр" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ </div>
+ <div id="artStage" tabindex="0" role="region" aria-label="Инфографика">
+  <div id="artSurface"></div>
+ </div>
+</dialog>
 <dialog id="confirmAgain" aria-labelledby="againLabel"><h2 id="againLabel">Начать заново?</h2><p>Задание начнется сначала. Время и ходы сохранятся для итогов</p><div class="actions"><button class="ui minor" data-do="clearRound">Сбросить</button><button class="ui primary" data-do="keepRound" autofocus>Продолжить</button></div></dialog>
 <dialog id="shareDialog" aria-labelledby="shareLabel"><section></section></dialog><script>
 'use strict';
@@ -3078,7 +3111,6 @@ modal.addEventListener('click',e=>{
  const press=shadeTap;shadeTap=null
  if(!press?.end||performance.now()-press.end>600||e.target!==modal||!shadeAllowed()||performance.now()<blockTapUntil||press.screen!==mode)return
  e.preventDefault();e.stopPropagation()
- if(modal.classList.contains('zoom')){zoomOut();return}
  home()
 })
 
@@ -3087,10 +3119,10 @@ function openPanel(m,body){
  $('#toast').hidden=true
  delete box.dataset.floor;mode=m;modal.hidden=false;document.body.classList.add('overlayGraf')
  $('#tools').inert=true;$('#scape').inert=true;$('#dock').inert=true
- modal.classList.remove('zoom');box.className=m==='album'?'directory':m;box.innerHTML=body;shadeTap=null;lowerBar();modal.scrollTop=0;modal.focus({preventScroll:true});markHeader();navState();fitReport()
+ zoomOut();box.className=m==='album'?'directory':m;box.innerHTML=body;shadeTap=null;lowerBar();modal.scrollTop=0;modal.focus({preventScroll:true});markHeader();navState();fitReport()
 }
 function closePanel(){
- modal.hidden=true;box.innerHTML='';document.body.classList.remove('overlayGraf')
+ zoomOut();modal.hidden=true;box.innerHTML='';document.body.classList.remove('overlayGraf')
  $('#tools').inert=false;$('#scape').inert=false;$('#dock').inert=false
 }
 function home(j=defaultFloor(),instant=false){
@@ -3147,8 +3179,8 @@ function fitPuzzle(){
  }
 }
 function fitReport(){
- if(!['facts','results'].includes(mode)||modal.hidden||modal.classList.contains('zoom'))return
- const art=box.querySelector('#factArt,.resultArt')
+ if(mode!=='results'||modal.hidden)return
+ const art=box.querySelector('.resultArt')
  if(!art)return
  art.style.removeProperty('max-width')
  const style=getComputedStyle(modal)
@@ -3284,6 +3316,7 @@ function nativeBack(){
 }
 function edgeStart(e){
  stopEdge()
+ if(artViewer.open)return
  blockTapUntil=blockBackUntil=0
  if(e.pointerType!=='touch'||!e.isPrimary||!begun||waiting||held||dragSwap)return
  if((window.visualViewport?.scale||1)>1.02||e.target.closest('#field,#factArt,button,a,input,textarea,select,label,summary,[contenteditable]'))return
@@ -3355,7 +3388,7 @@ function goBack(){
  stopEdge()
  if($('#shareDialog').open){$('#shareDialog').close();return}
  if($('#confirmAgain').open){$('#confirmAgain').close();return}
- if(modal.classList.contains('zoom')){zoomOut();return}
+ if(artViewer.open){zoomOut();return}
  if(mode==='intro'&&scene>0){landing(scene-1);return}
  if(mode==='intro'){pending=null;enter();return}
  if(mode==='game'&&replaying){replaying=false;facts(current);return}
@@ -3371,10 +3404,85 @@ function askReset(){
  if(!game.moves&&game.sel<0){kill();resetGame();stash();restartTime();return}
  stash();$('#confirmAgain').showModal();navState()
 }
-function zoomOut(){
- modal.classList.remove('zoom');fitReport()
- if($('#factArt')){$('#factArt').setAttribute('aria-pressed','false');$('#factArt').setAttribute('aria-label','Увеличить инфографику');$('#factArt').scrollIntoView({block:'center',behavior:paused?'instant':'smooth'})}
+const artViewer=$('#artViewer'),artStage=$('#artStage'),artSurface=$('#artSurface')
+const artPoints=new Map()
+let artScale=1,artTap=null
+function zoomIn(){
+ const plate=$('#reportText .dailyPlate')
+ if(!plate||mode!=='facts'||artViewer.open)return
+ stopEdge()
+ $('#artDate').textContent=items[current].date
+ artSurface.replaceChildren(plate.cloneNode(true))
+ artViewer.showModal()
+ setArtScale(1)
+ artStage.scrollTo(0,0)
 }
+function zoomOut(){
+ if(!artViewer.open)return
+ artViewer.close()
+ artPoints.clear();artTap=null
+ artSurface.classList.remove('panning')
+ artSurface.replaceChildren()
+}
+function setArtScale(value,from,to){
+ const before=artSurface.getBoundingClientRect(),stage=artStage.getBoundingClientRect()
+ const anchor=from||{x:stage.left+stage.width/2,y:stage.top+stage.height/2}
+ const dest=to||anchor
+ artScale=Math.min(4,Math.max(1,value))
+ artSurface.style.setProperty('--scale',artScale)
+ artSurface.classList.toggle('magnified',artScale>1)
+ $('#artMinus').disabled=artScale===1
+ $('#artPlus').disabled=artScale===4
+ $('#artReset').textContent=Math.round(100*artScale)+'%'
+ if(!before.width||!before.height)return
+ const after=artSurface.getBoundingClientRect()
+ // Keep the chosen detail under the pointer or between the fingers.
+ artStage.scrollLeft+=after.left+(anchor.x-before.left)*after.width/before.width-dest.x
+ artStage.scrollTop+=after.top+(anchor.y-before.top)*after.height/before.height-dest.y
+}
+$('#artClose').onclick=zoomOut
+$('#artReset').onclick=()=>setArtScale(1)
+$('#artMinus').onclick=()=>setArtScale(artScale/1.5)
+$('#artPlus').onclick=()=>setArtScale(artScale*1.5)
+artViewer.oncancel=e=>{e.preventDefault();zoomOut()}
+artStage.onclick=e=>{if(e.target===artStage&&e.clientX<artStage.clientWidth&&e.clientY<artStage.getBoundingClientRect().top+artStage.clientHeight)zoomOut()}
+artViewer.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key==='+'||e.key==='=')setArtScale(artScale*1.5)
+ else if(e.key==='-')setArtScale(artScale/1.5)
+ else if(e.key==='0')setArtScale(1)
+ else return
+ e.preventDefault()
+})
+function artGesture(){
+ const [a,b]=artPoints.values()
+ if(!b)return a
+ return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(b.x-a.x,b.y-a.y))}
+}
+artSurface.addEventListener('pointerdown',e=>{
+ if(e.button!==0||artPoints.size>=2)return
+ artSurface.setPointerCapture(e.pointerId)
+ const point={x:e.clientX,y:e.clientY}
+ artPoints.set(e.pointerId,point)
+ artTap=artPoints.size===1?point:null
+})
+artSurface.addEventListener('pointermove',e=>{
+ if(!artPoints.has(e.pointerId))return
+ const old=artGesture()
+ artPoints.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ const next=artGesture()
+ if(artTap&&Math.hypot(next.x-artTap.x,next.y-artTap.y)<5)return
+ artTap=null;artSurface.classList.add('panning')
+ if(next.d)setArtScale(artScale*next.d/old.d,old,next)
+ else artStage.scrollBy(old.x-next.x,old.y-next.y)
+})
+function endArtGesture(e){
+ if(!artPoints.delete(e.pointerId))return
+ if(!artPoints.size)artSurface.classList.remove('panning')
+ if(artTap&&e.type==='pointerup'&&Math.hypot(e.clientX-artTap.x,e.clientY-artTap.y)<5)setArtScale(artScale>1?1:2,artTap)
+ artTap=null
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])artSurface.addEventListener(type,endArtGesture)
 function unhold(){stopSwap();
  if(held?.clone)held.clone.remove()
  held=null
@@ -4078,7 +4186,7 @@ function facts(j,celebrate=false){
  replaying=false
  kill();game=null;current=focus=j
  const t=items[j]
- openPanel('facts',bar('Семья '+t.name)+speech(t.graf)+'<p class="panTip">Листай в стороны. Нажми, чтобы уменьшить</p><button id="factArt" aria-pressed="false" data-do="zoom" aria-label="Увеличить инфографику" aria-describedby="reportText"><span id="reportText">'+dailyArt(j)+'</span></button>'+reportActions(j))
+ openPanel('facts',bar('Семья '+t.name)+speech(t.graf)+'<button id="factArt" aria-haspopup="dialog" aria-controls="artViewer" data-do="zoom" aria-label="Увеличить инфографику" aria-describedby="reportText"><span id="reportText">'+dailyArt(j)+'</span></button>'+reportActions(j))
  if(celebrate&&!paused)box.classList.add('arrived')
  // Move the house to the roof behind the still-open report. Only the reader can close the report.
  if(celebrate&&ready()&&!state.star){
@@ -4217,14 +4325,7 @@ function handle(a,target){
  if(a==='roof')return roof()
  if(a==='floors')return album()
  if(a==='results')return resultScreen()
- if(a==='zoom'){
- const zoomed=modal.classList.toggle('zoom')
- if(zoomed)$('#factArt').style.removeProperty('max-width');else fitReport()
- $('#factArt').scrollLeft=0
- $('#factArt').setAttribute('aria-pressed',String(zoomed))
- $('#factArt').setAttribute('aria-label',zoomed?'Уменьшить инфографику':'Увеличить инфографику')
- return (zoomed&&$('.panTip').offsetHeight?$('.panTip'):$('#factArt')).scrollIntoView({block:zoomed?'start':'center',behavior:paused?'instant':'smooth'})
- }
+ if(a==='zoom')return zoomIn()
  if(a==='replay')return openLevel(current,true)
  if(a==='share')return share()
  if(a==='unshare')return $('#shareDialog').close()
