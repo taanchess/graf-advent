@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-version="dom-25.12-v28" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="assets/rs-news-sans-roman.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
+<html data-version="dom-25.12-v29" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="assets/rs-news-sans-roman.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
 <script>
 const launchFragment=location.hash
 const tgParams=new URLSearchParams(launchFragment.slice(1))
@@ -2038,13 +2038,17 @@ header #channelLink>svg{display:block;width:100%;height:auto;pointer-events:none
 @media(max-width:380px){header #channelLink>svg{max-width:11vw}}
 header #channelLink:focus-visible{outline:2px solid #ffe58b;outline-offset:1px}
 header #channelLink:active{opacity:.78}
+#shareDialog .letterSign a{color:#126257;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em;font-weight:700}
+#shareDialog .letterSign a:active{color:var(--red)}
+#shareDialog .letterSign{line-height:1.45;text-wrap:pretty}
+
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body,button,input,svg text{font-style:normal;font-synthesis:none}
 #page #grafSheet.intro .guideCopy{padding-inline:4px;margin-inline:-4px}
-#page .treeStage,#page .treeStage .orn{
+#page #field :is(.treeStage,.bag,.things,.phone,.puzzle,.orn,.scrap,.puzzleSlot,.thing,.cell){
  touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 }
-#page .treeStage svg{pointer-events:none}
+#page #field :is(.treeStage,.bag,.things,.phone,.puzzle) svg{pointer-events:none;-webkit-user-drag:none}
 
 </style>
 <svg id="paperLibrary" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><image id="print-supper" width="432" height="540" href="assets/supper.png"/><image id="print-night" width="1200" height="800" preserveAspectRatio="none" href="assets/night.webp"/><image id="print-suite" width="1254" height="1254" href="assets/suite.webp"/><image id="print-cats" width="1774" height="887" href="assets/cats.webp"/><image id="print-opening" width="1774" height="887" href="assets/opening.webp"/><image id="print-guideCall" width="1254" height="1254" href="assets/guideCall.webp"/><image id="print-rooms" width="1254" height="1254" href="assets/rooms.webp"/><image id="print-tree" width="1354" height="1161" href="assets/tree.webp"/><image id="print-still" width="1254" height="1254" href="assets/still.webp"/><image id="print-foyer" width="1774" height="887" href="assets/foyer.webp"/><image id="print-doubles" width="1774" height="887" href="assets/doubles.webp"/><radialGradient id="jewel0" cx="66%" cy="28%" r=".79"><stop stop-color="#ff9873"/><stop offset="58%" stop-color="#ed4530"/><stop offset="1" stop-color="#931c2a"/></radialGradient><radialGradient id="jewel1" cx="66%" cy="28%" r=".79"><stop stop-color="#fff089"/><stop offset="58%" stop-color="#ffc13d"/><stop offset="1" stop-color="#cd650e"/></radialGradient><radialGradient id="jewel2" cx="66%" cy="28%" r=".79"><stop stop-color="#89c8e5"/><stop offset="58%" stop-color="#3077bf"/><stop offset="1" stop-color="#13345d"/></radialGradient><pattern id="fleck" width="96" height="96" patternUnits="userSpaceOnUse"><image id="grainTile" width="96" height="96"/></pattern></defs></svg>
@@ -2889,7 +2893,7 @@ const content={"intro":[["Добро пожаловать в адвент-игр
 content.intro=content.intro.map(screen=>screen.map(line=>typeset(line)+(line.endsWith('.')?'.':'')))
 content.items.forEach(t=>{for(const k of ['date','task','text','graf'])t[k]=typeset(t[k])})
 content.end=content.end.map(typeset)
-content.share=typeset(content.share)
+content.share=typeset(content.share).replace('Новый год»','Новый год»').replace('«На самом','«На самом')
 
 const {intro,items,end,results}=content
 // The preview is compiled separately. A link selects a floor, never a date.
@@ -3484,7 +3488,7 @@ function endArtGesture(e){
  artTap=null
 }
 for(const type of ['pointerup','pointercancel','lostpointercapture'])artSurface.addEventListener(type,endArtGesture)
-function unhold(){stopSwap();
+function unhold(){stopSwap();clearTimeout(held?.lock);
  if(held?.clone)held.clone.remove()
  held=null
 }
@@ -3541,7 +3545,7 @@ function openLevel(j,again=false){
  kill();document.body.classList.remove('roofG');current=focus=j;hunt=-1
  if(state.seen[j]&&!again)return facts(j)
  game=(!again&&state.drafts[j])||fresh(j)
- if(j===0)protectSwipes()
+ if([0,3,4,6].includes(j))protectSwipes()
  if(j===2&&game.moves===0&&(game.a[0]&8)){game.a[0]=unpluggedInput(game.target[0]);game.tip=-1}
  if(j===4&&game.radio!==3)game={...game,...phoneNew(),tip:-1}
  if(j===5&&game.shelf!==3)game={...game,...fruitNew(),found:game.found||[],tip:-1}
@@ -3850,7 +3854,8 @@ function caseHelp(){
 }
 function bagDown(e,el){
  let i=+el.dataset.thing,k=el.dataset.place
- held={i,k:k===undefined?-1:+k,x:e.clientX,y:e.clientY,id:e.pointerId}
+ held={el,i,k:k===undefined?-1:+k,x:e.clientX,y:e.clientY,id:e.pointerId}
+ captureDrag(el,e)
  e.preventDefault()
 }
 function bagDrag(e){
@@ -4033,33 +4038,69 @@ function phoneHelp(){
 }
 
 const shareLink='https://t.me/InfactGrafBot?startapp'
+const channelURL=$('#channelLink').href
+function inviteText(container){
+ const [body,tag]=content.share.split('\n')
+ const [lead,gameTitle,by,edition,tail]=tag.split(/(«[^»]+»)/)
+ const link=(name,href)=>{
+  const a=document.createElement('a')
+  a.textContent=name;a.href=href;a.target='_blank';a.rel='noopener noreferrer'
+  a.addEventListener('click',openTelegramAnchor)
+  return a
+ }
+ container.querySelector('.shareBody').textContent=body
+ const signature=container.querySelector('.letterSign')
+ signature.replaceChildren(lead,link(gameTitle,shareLink),by,link(edition,channelURL),tail)
+ return {
+  html:container.querySelector('.shareBody').innerHTML+'<br>'+signature.innerHTML,
+  plain:content.share+'\n'+shareLink+'\n'+channelURL,
+  // t.me/share supplies the game URL itself before the plain text.
+  telegram:content.share+'\n'+channelURL
+ }
+}
 
 let sheet=null
 function share(){
  const dialog=$('#shareDialog')
  if(dialog.open)return
  stash()
- sheet={body:content.share}
- const [text,tag]=content.share.split('\n')
- dialog.querySelector('section').innerHTML='<div class="shareHead"><h2 id="shareLabel">Поделиться с другом</h2><button aria-label="Закрыть" data-do="unshare" autofocus>×</button></div><div class="letter"><div class="shareBody">'+text+'</div><div class="letterSign">'+tag+'</div><div class="shareUrl">'+shareLink+'</div></div><div class="actions">'+button('Скопировать','copy','minor')+button('Отправить','send','primary')+'</div><div id="shared" aria-live="polite"></div>'
+ dialog.querySelector('section').innerHTML='<div class="shareHead"><h2 id="shareLabel">Поделиться с другом</h2><button aria-label="Закрыть" data-do="unshare" autofocus>×</button></div><div class="letter"><div class="shareBody"></div><div class="letterSign"></div></div><div class="actions">'+button('Скопировать','copy','minor')+button('Отправить','send','primary')+'</div><div id="shared" aria-live="polite"></div>'
+ sheet=inviteText(dialog)
  dialog.showModal();dialog.scrollTop=0;navState()
 }
 
 async function copyInvite(){
- const msg=sheet.body+'\n'+shareLink
+ const {plain:msg,html}=sheet
  let ok=false
- try{await navigator.clipboard.writeText(msg);ok=true}catch{
+ try{
+  if(window.ClipboardItem&&navigator.clipboard?.write){
+   const item=new ClipboardItem({
+    'text/plain':new Blob([msg],{type:'text/plain'}),
+    'text/html':new Blob([html],{type:'text/html'})
+   })
+   await navigator.clipboard.write([item]);ok=true
+  }
+ }catch{}
+ if(!ok)try{await navigator.clipboard.writeText(msg);ok=true}catch{
  const t=document.createElement('textarea');t.value=msg;t.readOnly=true;t.style='position:absolute;top:0;left:0;opacity:0;width:6px;height:6px'
  $('#shareDialog').append(t);t.focus({preventScroll:true});t.select();t.setSelectionRange(0,msg.length)
+ const formatted=e=>{
+  if(!e.clipboardData)return
+  e.clipboardData.setData('text/plain',msg)
+  e.clipboardData.setData('text/html',html)
+  e.preventDefault()
+ }
+ t.addEventListener('copy',formatted)
  try{ok=document.execCommand('copy')}catch{}
+ t.removeEventListener('copy',formatted)
  if(ok)t.remove()
  else{t.style='height:150px';t.setAttribute('aria-label','Скопируй текст вручную');t.scrollIntoView({block:'nearest',behavior:paused?'instant':'smooth'})}
  }
  $('#shared').textContent=ok?'Сообщение скопировано':'Текст выделен. Выбери «Скопировать»'
 }
 async function sendInvite(){
- const text=sheet.body+'\n'+shareLink
- const url='https://t.me/share/url?url='+encodeURIComponent(shareLink)+'&text='+encodeURIComponent(sheet.body)
+ const text=sheet.plain
+ const url='https://t.me/share/url?url='+encodeURIComponent(shareLink)+'&text='+encodeURIComponent(sheet.telegram)
  if(window.Telegram?.WebApp?.openTelegramLink){
  try{window.Telegram.WebApp.openTelegramLink(url);return}catch{}
  }
@@ -4369,7 +4410,10 @@ box.addEventListener('pointerdown',e=>{
  if(held)return
  if(current===3&&el)return bagDown(e,el)
  if(current===4&&e.target.closest('.phone')){
- e.preventDefault();held={phone:true,id:e.pointerId};e.target.closest(".phone").setPointerCapture?.(e.pointerId);step();phoneDrag(e)
+ e.preventDefault()
+ const room=e.target.closest('.phone')
+ held={el:room,phone:true,id:e.pointerId}
+ captureDrag(room,e);step();phoneDrag(e)
  }
 })
 document.addEventListener('pointermove',e=>{
@@ -4389,10 +4433,14 @@ function protectSwipes(tg=window.Telegram?.WebApp){
  try{if(tg?.isVersionAtLeast?.('7.7'))tg.disableVerticalSwipes?.()}catch{}
 }
 let dragSwap=null
-// Keep a tree drag in the game. The sheet and the rest of the app can still scroll.
+// A touch stays on its original target when the finger leaves the board.
+const dragBoards='#field :is(.treeStage,.bag,.things,.phone,.puzzle)'
 box.addEventListener('touchmove',e=>{
- if(mode==='game'&&current===0&&e.cancelable&&e.target.closest?.('.treeStage'))e.preventDefault()
+ if(mode==='game'&&e.cancelable&&e.target.closest?.(dragBoards))e.preventDefault()
 },{capture:true,passive:false})
+function captureDrag(el,e){
+ try{el.setPointerCapture?.(e.pointerId)}catch{}
+}
 function stopSwap(){
  if(!dragSwap)return
  dragSwap.el.classList.remove('dragPick')
@@ -4405,7 +4453,7 @@ box.addEventListener('pointerdown',e=>{
  const el=e.target.closest('.orn,.scrap')
  if(!el)return
  dragSwap={el,id:e.pointerId,x:e.clientX,y:e.clientY,j:current}
- if(current===0){try{el.setPointerCapture(e.pointerId)}catch{}}
+ captureDrag(el,e)
 })
 document.addEventListener('pointermove',e=>{
  const d=dragSwap
@@ -4449,6 +4497,10 @@ document.addEventListener('pointerup',e=>{
 document.addEventListener('pointercancel',e=>{if(dragSwap?.id===e.pointerId)stopSwap()})
 box.addEventListener('lostpointercapture',e=>{
  if(dragSwap?.id===e.pointerId&&e.target===dragSwap.el)stopSwap()
+ if(held?.id===e.pointerId&&e.target===held.el){
+  unhold()
+  if(mode==='game'&&!waiting){stash();restartTime()}
+ }
 })
 
 
@@ -4477,9 +4529,9 @@ window.addEventListener('storage',e=>{
  if(mode==='facts')box.querySelector('.actions').outerHTML=reportActions(current)
  markHeader()
 })
-$('#channelLink').addEventListener('click',event=>{
+function openTelegramAnchor(event){
  if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
- if(mode==='game'&&!waiting){stash();restartTime()}
+ if(mode==='game'&&!waiting&&!$('#shareDialog').open){stash();restartTime()}
  const app=window.Telegram?.WebApp
  if(!inTelegram||!app?.openTelegramLink)return
  try{
@@ -4488,7 +4540,8 @@ $('#channelLink').addEventListener('click',event=>{
  }catch{
   // Keep the ordinary HTTPS link available on older clients.
  }
-})
+}
+$('#channelLink').addEventListener('click',openTelegramAnchor)
 $('#shareOpen').onclick=()=>{if(!waiting){share();navState()}}
 for(const el of [$('#shareDialog'),$('#confirmAgain')]){
  el.onclose=()=>{restartTime();navState()}
