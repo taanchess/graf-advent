@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-version="dom-25.12-v27" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="assets/rs-news-sans.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
+<html data-version="dom-25.12-v28" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="assets/rs-news-sans-roman.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
 <script>
 const launchFragment=location.hash
 const tgParams=new URLSearchParams(launchFragment.slice(1))
@@ -19,7 +19,7 @@ const tgReady=new Promise(resolve=>{
 })
 </script>
 <title>Кот Граф и Новый год · На самом деле</title>
-<style id="rsFace">@font-face{font-family:"RS NEWS Sans";font-style:normal;font-weight:50 900;font-display:swap;src:url("assets/rs-news-sans.woff2") format("woff2")}</style>
+<style id="rsFace">@font-face{font-family:"RS NEWS Sans";font-style:normal;font-weight:50 900;font-display:swap;src:url("assets/rs-news-sans-roman.woff2") format("woff2")}</style>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;overscroll-behavior:none;width:100%;height:100%;overflow:hidden;background:#a62e2c;color:#fff8e5;font-family:var(--rs-stack)}
 :root{--red:#a62e2c;--cream:#fff9eb;--ink:#182d44;--border:clamp(9px,1.4vw,18px);--home:min(84vw,52vh,474px);--room:calc(var(--home)*.523);--snow:#fffdf8;--roof:calc(var(--room)*1.21);--entry:calc(var(--room)*.98)}
@@ -2038,6 +2038,14 @@ header #channelLink>svg{display:block;width:100%;height:auto;pointer-events:none
 @media(max-width:380px){header #channelLink>svg{max-width:11vw}}
 header #channelLink:focus-visible{outline:2px solid #ffe58b;outline-offset:1px}
 header #channelLink:active{opacity:.78}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body,button,input,svg text{font-style:normal;font-synthesis:none}
+#page #grafSheet.intro .guideCopy{padding-inline:4px;margin-inline:-4px}
+#page .treeStage,#page .treeStage .orn{
+ touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
+}
+#page .treeStage svg{pointer-events:none}
+
 </style>
 <svg id="paperLibrary" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><image id="print-supper" width="432" height="540" href="assets/supper.png"/><image id="print-night" width="1200" height="800" preserveAspectRatio="none" href="assets/night.webp"/><image id="print-suite" width="1254" height="1254" href="assets/suite.webp"/><image id="print-cats" width="1774" height="887" href="assets/cats.webp"/><image id="print-opening" width="1774" height="887" href="assets/opening.webp"/><image id="print-guideCall" width="1254" height="1254" href="assets/guideCall.webp"/><image id="print-rooms" width="1254" height="1254" href="assets/rooms.webp"/><image id="print-tree" width="1354" height="1161" href="assets/tree.webp"/><image id="print-still" width="1254" height="1254" href="assets/still.webp"/><image id="print-foyer" width="1774" height="887" href="assets/foyer.webp"/><image id="print-doubles" width="1774" height="887" href="assets/doubles.webp"/><radialGradient id="jewel0" cx="66%" cy="28%" r=".79"><stop stop-color="#ff9873"/><stop offset="58%" stop-color="#ed4530"/><stop offset="1" stop-color="#931c2a"/></radialGradient><radialGradient id="jewel1" cx="66%" cy="28%" r=".79"><stop stop-color="#fff089"/><stop offset="58%" stop-color="#ffc13d"/><stop offset="1" stop-color="#cd650e"/></radialGradient><radialGradient id="jewel2" cx="66%" cy="28%" r=".79"><stop stop-color="#89c8e5"/><stop offset="58%" stop-color="#3077bf"/><stop offset="1" stop-color="#13345d"/></radialGradient><pattern id="fleck" width="96" height="96" patternUnits="userSpaceOnUse"><image id="grainTile" width="96" height="96"/></pattern></defs></svg>
 <header class="guiding"><div><b>Кот Граф и Новый год</b><small id="date"></small></div><button id="shareOpen" aria-label="Поделиться с другом" title="Поделиться с другом"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M6 12H4v9h16v-9h-2"/></svg><span>Поделиться</span></button><a id="channelLink" href="https://t.me/infact_russia" target="_blank" rel="noopener noreferrer" aria-label="Открыть канал «На самом деле» в Telegram" title="Канал «На самом деле» в Telegram"><svg aria-hidden="true" focusable="false" width="51" height="34" viewBox="0 0 51 34" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -3506,7 +3514,8 @@ function boot(){
   try{if(tg.isVersionAtLeast('6.1')){tg.BackButton.onClick(nativeBack);navState()}}catch{}
   try{if(tg.isVersionAtLeast('6.9'))tg.setHeaderColor('#a52d2b')}catch{}
   try{if(tg.isVersionAtLeast('6.1'))tg.setBackgroundColor('#a52d2b')}catch{}
-  try{if(tg.isVersionAtLeast('7.7'))tg.disableVerticalSwipes()}catch{}
+  protectSwipes(tg)
+  try{tg.onEvent('activated',()=>protectSwipes(tg))}catch{}
  })
 }
 
@@ -3532,6 +3541,8 @@ function openLevel(j,again=false){
  kill();document.body.classList.remove('roofG');current=focus=j;hunt=-1
  if(state.seen[j]&&!again)return facts(j)
  game=(!again&&state.drafts[j])||fresh(j)
+ if(j===0)protectSwipes()
+ if(j===2&&game.moves===0&&(game.a[0]&8)){game.a[0]=unpluggedInput(game.target[0]);game.tip=-1}
  if(j===4&&game.radio!==3)game={...game,...phoneNew(),tip:-1}
  if(j===5&&game.shelf!==3)game={...game,...fruitNew(),found:game.found||[],tip:-1}
  if(j===6&&(!game.bank||!game.placed))game={...fresh(j),moves:game.moves,elapsed:game.elapsed}
@@ -3668,10 +3679,12 @@ function pairHelp(){
 }
 const routes=[[0,1,5,4,8,12,13,9,10,14,15,11,7,6,2,3],[0,4,8,12,13,14,15,11,10,9,5,1,2,6,7,3],[0,1,2,6,5,4,8,12,13,9,10,14,15,11,7,3]]
 const directions=[-4,1,4,-1],rotMask=v=>((v<<1)&15)|(v>>3)
+// The inlet tile starts one clockwise turn away from the left contact.
+const unpluggedInput=target=>(target>>1)|((target&1)<<3)
 function circuitNew(){
  let route=shuffle(routes)[0],target=nums(16).map(i=>{let k=route.indexOf(i);return (1<<(k?directions.indexOf(route[k-1]-i):3))|(1<<(k===15?1:directions.indexOf(route[k+1]-i)))})
  const a=target.map((v,i)=>{let n=Math.floor(Math.random()*4);while(n--)v=rotMask(v);return v})
- a[0]=target[0];if(a.every((m,i)=>m===target[i]))a[6]=rotMask(a[6])
+ a[0]=unpluggedInput(target[0])
  return {target,a,route}
 }
 function trace(g){
@@ -4221,8 +4234,8 @@ function resultArt(){
   const y=409+k*56
   const tag=ties?(k?'Последняя игра':'Первая игра'):k?'Больше всего времени':'Быстрее всего'
   art+=miniature('still',p.day,33,y,46,46)
-  art+=label(91,y+16,tag,15,204,'#485976',600)+label(91,y+39,p.name,20,199,n,700)
-  art+=label(399,y+31,duration(p.sec),21,105,k?r:g,800,'end')
+  art+=label(91,y+16,tag,15,176,'#485976',600)+label(91,y+39,p.name,20,302,n,700)
+  art+=label(399,y+16,duration(p.sec),18,112,k?r:g,800,'end')
  }
  return svg(432,540,art,'xMidYMid meet')
 }
@@ -4372,7 +4385,14 @@ for(let name of ['pointerup','pointercancel'])document.addEventListener(name,e=>
   stash();restartTime()
  }else bagEnd(e)
 })
+function protectSwipes(tg=window.Telegram?.WebApp){
+ try{if(tg?.isVersionAtLeast?.('7.7'))tg.disableVerticalSwipes?.()}catch{}
+}
 let dragSwap=null
+// Keep a tree drag in the game. The sheet and the rest of the app can still scroll.
+box.addEventListener('touchmove',e=>{
+ if(mode==='game'&&current===0&&e.cancelable&&e.target.closest?.('.treeStage'))e.preventDefault()
+},{capture:true,passive:false})
 function stopSwap(){
  if(!dragSwap)return
  dragSwap.el.classList.remove('dragPick')
@@ -4385,6 +4405,7 @@ box.addEventListener('pointerdown',e=>{
  const el=e.target.closest('.orn,.scrap')
  if(!el)return
  dragSwap={el,id:e.pointerId,x:e.clientX,y:e.clientY,j:current}
+ if(current===0){try{el.setPointerCapture(e.pointerId)}catch{}}
 })
 document.addEventListener('pointermove',e=>{
  const d=dragSwap
@@ -4425,7 +4446,10 @@ document.addEventListener('pointerup',e=>{
  if(current===0)treePick(ix(to));else placeTicket(ix(to))
  if(!waiting){stash();restartTime()}
 })
-document.addEventListener('pointercancel',stopSwap)
+document.addEventListener('pointercancel',e=>{if(dragSwap?.id===e.pointerId)stopSwap()})
+box.addEventListener('lostpointercapture',e=>{
+ if(dragSwap?.id===e.pointerId&&e.target===dragSwap.el)stopSwap()
+})
 
 
 document.addEventListener('keydown',e=>{
