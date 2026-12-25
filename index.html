@@ -1,7 +1,8 @@
 <!doctype html>
-<html data-version="dom-25.12-v25" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="assets/rs-news-sans.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
+<html data-version="dom-25.12-v26" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="assets/rs-news-sans.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
 <script>
-const tgParams=new URLSearchParams(location.hash.slice(1))
+const launchFragment=location.hash
+const tgParams=new URLSearchParams(launchFragment.slice(1))
 const inTelegram=tgParams.has('tgWebAppVersion')||tgParams.has('tgWebAppData')||tgParams.has('tgWebAppPlatform')||!!window.TelegramWebviewProxy||!!window.Telegram?.WebApp?.initData
 if(inTelegram)document.documentElement.classList.add('tgApp')
 const tgReady=new Promise(resolve=>{
@@ -4595,11 +4596,41 @@ else motionMedia.addListener?.(systemMotion)
 
 $('#week').onclick=album
 sc.addEventListener('scroll',parallax,{passive:true})
+// Check on a fresh launch only. Never replace an active game on focus or at 17:00.
+async function newerBuild(){
+ if(!/^https?:$/.test(location.protocol))return
+ const local=Number(document.documentElement.dataset.version.split('-v').pop())
+ if(!Number.isSafeInteger(local))return
+ const controller=new AbortController(),limit=setTimeout(()=>controller.abort(),1500)
+ try{
+  const response=await fetch('version.json?t='+Date.now(),{
+   cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal
+  })
+  if(!response.ok)return
+  const {build}=await response.json()
+  if(Number.isSafeInteger(build)&&build>local&&params.get('graf_rev')!==String(build))return build
+ }catch{}finally{clearTimeout(limit)}
+}
+function launch([build]){
+ if(build){
+  try{
+   const next=new URL(location.href)
+   next.searchParams.set('graf_rev',String(build))
+   next.hash=launchFragment
+   location.replace(next.href)
+   // A webview may block navigation without reporting an error.
+   setTimeout(()=>{if(!begun)boot()},1800)
+   return
+  }catch{}
+ }
+ boot()
+}
+const openingCheck=newerBuild()
 const rsReady=document.fonts?document.fonts.load('400 16px "RS NEWS Sans"','Граф 25').catch(()=>null):Promise.resolve()
 if(!reviewMode&&/^https?:$/.test(location.protocol)){
- Promise.all([syncTime().catch(()=>null),rsReady]).then(boot)
+ Promise.all([openingCheck,rsReady,syncTime().catch(()=>null)]).then(launch)
  setInterval(()=>{if(!document.hidden)syncTime()},300000)
-}else rsReady.then(boot)
+}else Promise.all([openingCheck,rsReady]).then(launch)
 
 
 </script></body></html>
