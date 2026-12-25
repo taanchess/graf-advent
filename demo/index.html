@@ -1,5 +1,20 @@
 <!doctype html>
-<html data-version="dom-25.12-v20" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="../assets/rs-news-sans.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
+<html data-version="dom-25.12-v21" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="../assets/rs-news-sans.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
+<script>
+const tgParams=new URLSearchParams(location.hash.slice(1))
+const tgReady=new Promise(resolve=>{
+ if(!tgParams.has('tgWebAppVersion')&&!tgParams.has('tgWebAppData')&&!window.TelegramWebviewProxy){
+  resolve(null);return
+ }
+ if(window.Telegram?.WebApp){resolve(window.Telegram.WebApp);return}
+ const script=document.createElement('script')
+ script.src='https://telegram.org/js/telegram-web-app.js?65'
+ script.referrerPolicy='no-referrer'
+ script.onload=()=>resolve(window.Telegram?.WebApp||null)
+ script.onerror=()=>resolve(null)
+ document.head.appendChild(script)
+})
+</script>
 <title>Демо · Кот Граф и Новый год · На самом деле</title>
 <style id="rsFace">@font-face{font-family:"RS NEWS Sans";font-style:normal;font-weight:50 900;font-display:swap;src:url("../assets/rs-news-sans.woff2") format("woff2")}</style>
 <style>
@@ -2825,7 +2840,7 @@ function reconcile(s){
 }
 let stored=fromDisk()
 if(stored){state.drafts=stored.drafts;reconcile(stored)}
-const params=new URLSearchParams(location.search),req=params.get('day')||params.get('startapp')||params.get('tgWebAppStartParam')||window.Telegram?.WebApp?.initDataUnsafe?.start_param||location.hash.slice(1)
+const params=new URLSearchParams(location.search),req=params.get('day')||params.get('startapp')||params.get('tgWebAppStartParam')||tgParams.get('tgWebAppStartParam')||window.Telegram?.WebApp?.initDataUnsafe?.start_param||location.hash.slice(1)
 const requested=/^(?:day_?)?(?:2[5-9]|3[01])$/.test(req)?Number(req.slice(-2))-25:null
 let day=dateFloor(),focus=Math.max(0,day),current=focus,sky=days[focus],hunt=-1,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,toastTimer,mode='house',game=null,clock=null,waiting=false,held=null,pending=requested,scene=0,delayId,tapTimer,hintTimer,flashTimer
 const ready=()=>day===6&&allFloorsLit(state)
@@ -3322,7 +3337,15 @@ function boot(){
   else enter()
  }
  scheduleClock()
- try{window.Telegram?.WebApp?.BackButton?.onClick(nativeBack)}catch{}
+ tgReady.then(tg=>{
+  if(!tg)return
+  try{tg.ready()}catch{}
+  try{tg.expand()}catch{}
+  try{if(tg.isVersionAtLeast('6.1')){tg.BackButton.onClick(nativeBack);navState()}}catch{}
+  try{if(tg.isVersionAtLeast('6.9'))tg.setHeaderColor('#a52d2b')}catch{}
+  try{if(tg.isVersionAtLeast('6.1'))tg.setBackgroundColor('#a52d2b')}catch{}
+  try{if(tg.isVersionAtLeast('7.7'))tg.disableVerticalSwipes()}catch{}
+ })
 }
 
 
@@ -3835,7 +3858,7 @@ function phoneHelp(){
  status('Сигнал сильнее '+(g.ty<g.y?'выше':'ниже')+' и '+(g.tx<g.x?'правее':'левее'))
 }
 
-const shareLink='https://t.me/infact_russia'
+const shareLink='https://t.me/InfactGrafBot?startapp'
 
 let sheet=null
 function share(){
@@ -4408,11 +4431,13 @@ const soundtrack=(()=>{
  document.addEventListener('visibilitychange',()=>{if(document.hidden)silence();else play()})
  window.addEventListener('pagehide',()=>{hiddenPage=true;silence()})
  window.addEventListener('pageshow',()=>{if(hiddenPage){hiddenPage=false;play()}})
- try{
-  const tg=window.Telegram?.WebApp
-  tg?.onEvent?.('deactivated',()=>{away=true;silence()})
-  tg?.onEvent?.('activated',()=>{away=false;play()})
- }catch{}
+ tgReady.then(tg=>{
+  if(!tg)return
+  try{
+   tg.onEvent('deactivated',()=>{away=true;silence()})
+   tg.onEvent('activated',()=>{away=false;play()})
+  }catch{}
+ })
  window.addEventListener('storage',e=>{
   if(e.key!==key||enabled===(e.newValue!=='off'))return
   enabled=e.newValue!=='off';blocked=false;needsGesture=false;draw()
