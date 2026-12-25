@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-version="dom-25.12-v19" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="assets/rs-news-sans.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
+<html data-version="dom-25.12-v20" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="assets/rs-news-sans.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
 <title>Кот Граф и Новый год · На самом деле</title>
 <style id="rsFace">@font-face{font-family:"RS NEWS Sans";font-style:normal;font-weight:50 900;font-display:swap;src:url("assets/rs-news-sans.woff2") format("woff2")}</style>
 <style>
@@ -1949,6 +1949,7 @@ header b,header.guiding b,#page #grafSheet.intro .guideCopy h1,#page #grafSheet 
 @media(orientation:landscape) and (max-height:485px){
  #page #grafSheet:is(.facts,.results) .lowerNav{position:static}
 }
+#house .emptyFlat{pointer-events:none;filter:saturate(.38);opacity:.92}
 </style>
 <svg id="paperLibrary" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><image id="print-services" width="432" height="540" href="assets/services.png"/><image id="print-supper" width="432" height="540" href="assets/supper.png"/><image id="print-night" width="1200" height="800" preserveAspectRatio="none" href="assets/night.webp"/><image id="print-suite" width="1254" height="1254" href="assets/suite.webp"/><image id="print-cats" width="1774" height="887" href="assets/cats.webp"/><image id="print-opening" width="1774" height="887" href="assets/opening.webp"/><image id="print-guideCall" width="1254" height="1254" href="assets/guideCall.webp"/><image id="print-rooms" width="1254" height="1254" href="assets/rooms.webp"/><image id="print-tree" width="1354" height="1161" href="assets/tree.webp"/><image id="print-still" width="1254" height="1254" href="assets/still.webp"/><image id="print-foyer" width="1774" height="887" href="assets/foyer.webp"/><image id="print-doubles" width="1774" height="887" href="assets/doubles.webp"/><radialGradient id="jewel0" cx="66%" cy="28%" r=".79"><stop stop-color="#ff9873"/><stop offset="58%" stop-color="#ed4530"/><stop offset="1" stop-color="#931c2a"/></radialGradient><radialGradient id="jewel1" cx="66%" cy="28%" r=".79"><stop stop-color="#fff089"/><stop offset="58%" stop-color="#ffc13d"/><stop offset="1" stop-color="#cd650e"/></radialGradient><radialGradient id="jewel2" cx="66%" cy="28%" r=".79"><stop stop-color="#89c8e5"/><stop offset="58%" stop-color="#3077bf"/><stop offset="1" stop-color="#13345d"/></radialGradient><pattern id="fleck" width="96" height="96" patternUnits="userSpaceOnUse"><image id="grainTile" width="96" height="96"/></pattern></defs></svg>
 <header class="guiding"><div><b>Кот Граф и Новый год</b><small id="date">Новогодний адвент</small></div><svg width="51" height="34" viewBox="0 0 51 34" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -2312,6 +2313,10 @@ function animateCast(dt,all=false){
  }
 }
 
+function apartmentInterior(j,side){
+ const interior=interiorSheet(side?[7,5,8,4,2,1,8][j]:j)
+ return side&&[2,3,4,5].includes(j)?pos(150,0,interior,1,-1):interior
+}
 function flatStage(j,on,side){
  const cream='#fff1ce',dark='#272039',wine='#942d3c',rose='#e04c40',pine='#126155',blue='#34538c',gold='#f8bd50',copper='#a24130',hair='#362032',grey='#faf1db',peach='#ffbf8a'
  const active=canOpen(j)&&focus===j
@@ -2335,7 +2340,7 @@ function flatStage(j,on,side){
   const legs=ln('M-7 -30L-8 -3M6 -30L9 -3',trousers,9)+rec(-13,-6,14,6,dark,2.5)+rec(5,-6,15,6,dark,2.5)
   let head=(lady?dot(-5,-8,12,wool):'')+(style==='bob'?rec(-16,-13,26,21,wool,7):'')+
     (['bun','gran'].includes(style)?dot(-11,-19,7.5,wool):style==='girl'?dot(-13,-10,6.2,wool)+path('M-13 -14L-20 -19L-19 -10L-8 -16L-8 -10Z',rose):'')+
-    rec(-4,-7,8,12,skin,2)+dot(1,-10,12.5,skin)+path('M12 -12L16 -8L11 -7Z',skin)+
+    dot(1,-10,12.5,skin)+path('M12 -12L16 -8L11 -7Z',skin)+
     path('M-10 -1Q-20 -24 1 -24Q10 -24 14 -17Q9 -14 3 -17Q1 -12 -5 -9L-5 -1Z',wool)+
     (style==='dad'||style==='boy'?dot(8,-20,5.5,wool):'')+dot(-5,-7,3.1,skin)+dot(4,-6,2.6,'#ee7766')+
     pos(8,-11,anim('houseBlink',dot(0,0,1.32,dark),delay-.37*x))+
@@ -2344,7 +2349,7 @@ function flatStage(j,on,side){
     (style==='papa'?path('M7 -6Q12 -9 14 -4Q10 -2 7 -4Q5 -2 2 -4Z',grey):'')+(lady&&!kid?dot(-5,-4,1.8,cream):'')
   let torso=path('M-14 -25Q-14 -53 -9 -56Q-2 -60 7 -56Q14 -55 14 -25Z',sweater)+rec(-14,-29,28,5,sweater,1)+
     (elder?path('M-10 -55L-5 -53V-47H7V-54L10 -54L12 -23H-14L-10 -44Z',style==='gran'?'#f1cc8d':'#f9eed5'):stripe)+
-    rec(-8,-59,17,5,sweater,2)+group(pos(0,0,head+(pose==='call'?dot(10.5,-3.9,1.2,'#7e3134','class="voice"'):''),kid?1.19:1),'class="localHead"')
+    rec(-4,-65,8,10,skin,2)+rec(-8,-59,17,5,sweater,2)+group(pos(0,0,head+(pose==='call'?dot(10.5,-3.9,1.2,'#7e3134','class="voice"'):''),kid?1.19:1),'class="localHead"')
   const palm=pose==='call'?oval(-.4,.6,3.8,4.3,skin)+ln('M-2 -2L1.4 -3M-1.5 -.1L2.7 -1M-.6 1.9L2.5 1.2',skin,2.25)+ln('M-1.3 -.9L2 -1.8M-.8 1L2.4 .1','#d77a54',.5):dot(0,0,3.65,skin)
   const near='<path class="localArm" fill="none" stroke="'+sweater+'" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'+
    (pose==='call'?group('<line x1="6" y1="0" x2="23" y2="0" stroke="#441e39" stroke-opacity=".22" stroke-linecap="round" stroke-width="11"/><line x1="6" y1="0" x2="23" y2="0" stroke="'+(elder?'#197863':'#ef6351')+'" stroke-linecap="round" stroke-width="9.2"/>'+rec(4,-5,4.8,10,sweater,1)+ln('M6 -4V4',cream,1),'class="receiverSleeve"'):'')+
@@ -2375,16 +2380,20 @@ function flatStage(j,on,side){
   return pos(old?0:150,0,resident(49,131,1.04,1,old?pine:rose,old?'gran':'bob','call',callKit(),3.8,old?-2:0)+wire+base,1,old?1:-1)
  }
 
- const tray=()=>path('M-23 -7Q-20 7 0 6Q19 7 23 -7Z',pine)+ln('M-22 -6H22',gold,2)
- const bg=[0,1,2,3,4,5,6][j],other=[7,5,8,4,2,1,8][j]
- let a=side&&[2,3,4,5].includes(j)?pos(150,0,interiorSheet(other),1,-1):interiorSheet(side?other:bg)
+ const tableBowl=(x,tableY,contents,scale=1)=>{
+  const top=tableY-2
+  const bowl=path('M-23 -7Q-20 6 -4 6H4Q19 6 23 -7Z',pine)+ln('M-22 -6H22',gold,2)
+  return group(oval(x,top+1.1,16*scale,1.1,'#73372d52')+
+   pos(x,top+.8-6*scale,contents+bowl,scale),'class="tableBowl"')
+ }
+ let a=apartmentInterior(j,side)
  if(side){
   if(j===0)a+=table(78,98,69)+gift(63,96,.72,blue)+spool(91,96)+gift(47,134,.84,pine)+(on?gift(98,137,1.04,rose):'')
   if(j===1)a+=table(76,100,91,'#c53d3d')+jar(49,98,pine,.94)+jar(62,98,copper,.75)+rec(82,84,25,14,blue,4)+rec(80,83,29,3,cream)+rec(91,80,7,4,blue,2)+times(3,i=>anim('steam',ln('M'+(87+i*7)+' 78q-5 -6 0 -11t0 -11',cream,1.8),-i*.68))
   if(j===2)a+=gift(46,126,.8,rose)+gift(68,129,.56,pine)+(on?garland(5,20):'')
   if(j===3)a+=ln('M0 125H150M0 128H150',dark,1.3)+pos(0,121,train())
   if(j===4)a+=caller(true)
-  if(j===5)a+=table(62,100,75,'#f2b151')+pos(64,90,times(on?8:3,i=>orange(-14+i%4*9,-9-8*Math.floor(i/4),.91))+tray())+(!on?restingFruit(97,128,.98):gift(110,136,.64,rose))
+  if(j===5)a+=table(62,100,75,'#f2b151')+tableBowl(64,100,times(on?8:3,i=>orange(-14+i%4*9,-9-8*Math.floor(i/4),.91)))+(!on?restingFruit(97,128,.98):gift(110,136,.64,rose))
   if(j===6)a+=puppy()+(!on?pos(114,133,path('M-5 -6L6 -5L3 2L-7 1Z',cream)+path('M10 -5L18 -6L21 3L12 3Z',gold)):'')
  }else{
   if(j===0){
@@ -2396,7 +2405,7 @@ function flatStage(j,on,side){
    a+=resident(43,133,1.04,1,pine,'gran','mix',ln('M1 -4L-1 15','#80432b',2.6),1.73,-.36)+
     resident(115,133,1.09,-1,wine,'papa','slice',path('M-1 -1L10 -1L13 3H0Z',cream),1.37,-.77)+
     table(75,102,114,'#b44339')+jar(31,100,pine,.73)+jar(117,100,copper,.85)+
-    pos(61,93,times(7,i=>dot(-13+4.4*i,-5-i%2*2,3.5,[gold,cream,'#7b9c39',rose][i%4]))+tray(),.81)+
+    tableBowl(61,102,times(7,i=>dot(-13+4.4*i,-5-i%2*2,3.5,[gold,cream,'#7b9c39',rose][i%4])),.81)+
     rec(82,97,26,3,gold,1)+times(4,i=>dot(88+i*5,95,2.4,pine))
   }
   if(j===2){
@@ -2418,7 +2427,7 @@ function flatStage(j,on,side){
   if(j===5){
    a+=resident(41,132,1.08,1,pine,'dad',on?'admire':'inspect',on?'':orange(2,-4,.95),4.8,-1.1)+
     resident(114,134,.8,-1,rose,'girl',on?'admire':'choose','',4.4,-.8)+
-    table(77,106,89)+pos(75,98,times(on?12:5,i=>orange(i<5?-18+i*9:i<9?-13.5+(i-5)*9:-9+(i-9)*9,i<5?-8:i<9?-15:-22,.88))+tray())
+    table(77,106,89)+tableBowl(75,106,times(on?12:5,i=>orange(i<5?-18+i*9:i<9?-13.5+(i-5)*9:-9+(i-9)*9,i<5?-8:i<9?-15:-22,.88)))
    if(!on)a+=restingFruit(62,129,1.05)+restingFruit(91,137,.92)
   }
 
@@ -2436,7 +2445,8 @@ function room(j,on,side){
  const active=canOpen(j)&&focus===j
  const lit=on||(active&&!side)
  const width=lit?7:(active?15:18+(j*3+(side?3:0))%9)
- let a=rec(0,0,150,150,'#1d354e')+group(flatStage(j,on,side),'class="residents"')
+ let a=rec(0,0,150,150,'#1d354e')
+ a+=lit?group(flatStage(j,on,side),'class="residents"'):group(apartmentInterior(j,side),'class="emptyFlat"')
  if(!lit)a+=rec(0,0,150,150,active?'#071932b8':canOpen(j)?'#06162ec4':'#05152dd1')
  const cloth=path('M0 0H'+(width+7)+'Q'+(width+2)+' 62 '+(width-3)+' 95L'+(width+2)+' 150H0Z',lit?['#963444','#235e59','#28615a','#a33545','#2b5360','#923548','#293858'][j]:'#122847')+
   path('M0 0H'+width+'L'+(width-5)+' 94Z','#ffffff14')+ln('M0 95L'+(width-3)+' 93',lit?'#ffce82':'#3a5470',2.4)
