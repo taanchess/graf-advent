@@ -1,9 +1,11 @@
 <!doctype html>
-<html data-version="dom-25.12-v21" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="assets/rs-news-sans.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
+<html data-version="dom-25.12-v22" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="assets/rs-news-sans.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
 <script>
 const tgParams=new URLSearchParams(location.hash.slice(1))
+const inTelegram=tgParams.has('tgWebAppVersion')||tgParams.has('tgWebAppData')||tgParams.has('tgWebAppPlatform')||!!window.TelegramWebviewProxy||!!window.Telegram?.WebApp?.initData
+if(inTelegram)document.documentElement.classList.add('tgApp')
 const tgReady=new Promise(resolve=>{
- if(!tgParams.has('tgWebAppVersion')&&!tgParams.has('tgWebAppData')&&!window.TelegramWebviewProxy){
+ if(!inTelegram){
   resolve(null);return
  }
  if(window.Telegram?.WebApp){resolve(window.Telegram.WebApp);return}
@@ -1714,7 +1716,7 @@ header #shareOpen{order:1;flex:none}
 header>svg{order:3;flex:none}
 header>div{flex:1 1 0;min-width:0;grid-template-columns:minmax(0,1fr);container-type:inline-size}
 header b,header small{white-space:nowrap}
-header.guiding #shareOpen,header.guiding #audio,header.guiding #date{display:none!important}
+header.guiding #shareOpen,header.guiding #audio,html:not(.tgApp) header.guiding #date{display:none!important}
 header.guiding b{font-size:clamp(16px,5.3vw,23px)}
 @media(max-width:545px){
  header:has(#audio) #shareOpen{width:44px;min-width:44px;height:44px;padding:0;border-radius:50%}
@@ -1965,9 +1967,12 @@ header b,header.guiding b,#page #grafSheet.intro .guideCopy h1,#page #grafSheet 
  #page #grafSheet:is(.facts,.results) .lowerNav{position:static}
 }
 #house .emptyFlat{pointer-events:none;filter:saturate(.38);opacity:.92}
+/* Telegram already displays the title in its native bar. */
+.tgApp header b{display:none}
+.tgApp header #date{font-size:min(var(--title,var(--heading)),15cqi);font-weight:700;letter-spacing:-.012em;line-height:1.1}
 </style>
 <svg id="paperLibrary" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><image id="print-services" width="432" height="540" href="assets/services.png"/><image id="print-supper" width="432" height="540" href="assets/supper.png"/><image id="print-night" width="1200" height="800" preserveAspectRatio="none" href="assets/night.webp"/><image id="print-suite" width="1254" height="1254" href="assets/suite.webp"/><image id="print-cats" width="1774" height="887" href="assets/cats.webp"/><image id="print-opening" width="1774" height="887" href="assets/opening.webp"/><image id="print-guideCall" width="1254" height="1254" href="assets/guideCall.webp"/><image id="print-rooms" width="1254" height="1254" href="assets/rooms.webp"/><image id="print-tree" width="1354" height="1161" href="assets/tree.webp"/><image id="print-still" width="1254" height="1254" href="assets/still.webp"/><image id="print-foyer" width="1774" height="887" href="assets/foyer.webp"/><image id="print-doubles" width="1774" height="887" href="assets/doubles.webp"/><radialGradient id="jewel0" cx="66%" cy="28%" r=".79"><stop stop-color="#ff9873"/><stop offset="58%" stop-color="#ed4530"/><stop offset="1" stop-color="#931c2a"/></radialGradient><radialGradient id="jewel1" cx="66%" cy="28%" r=".79"><stop stop-color="#fff089"/><stop offset="58%" stop-color="#ffc13d"/><stop offset="1" stop-color="#cd650e"/></radialGradient><radialGradient id="jewel2" cx="66%" cy="28%" r=".79"><stop stop-color="#89c8e5"/><stop offset="58%" stop-color="#3077bf"/><stop offset="1" stop-color="#13345d"/></radialGradient><pattern id="fleck" width="96" height="96" patternUnits="userSpaceOnUse"><image id="grainTile" width="96" height="96"/></pattern></defs></svg>
-<header class="guiding"><div><b>Кот Граф и Новый год</b><small id="date">Новогодний адвент</small></div><svg width="51" height="34" viewBox="0 0 51 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+<header class="guiding"><div><b>Кот Граф и Новый год</b><small id="date"></small></div><svg width="51" height="34" viewBox="0 0 51 34" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M18.7332 27.8337H20.3066V33.0753H16.6841V30.6054H7.47257V33.0753H3.84098V27.8337H5.17924C5.2499 27.6497 5.31608 27.4393 5.37776 27.2025C5.53632 26.617 5.64307 25.8882 5.69795 25.0161L5.826 22.2444H18.7332V27.8337ZM8.82642 25.3546C8.78983 26.1047 8.6953 26.7725 8.54284 27.358C8.49783 27.5362 8.45218 27.6947 8.40602 27.8337H14.9644V25.0161H8.82642V25.3546Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFF7E5"/>
 <path d="M24.8255 21.9791C25.9903 21.9791 26.9173 22.3542 27.6064 23.1043C28.2955 23.8483 28.6369 24.8637 28.6309 26.1504V27.0744H22.9533C23.0324 27.482 23.2082 27.8113 23.4808 28.0623C23.8711 28.4099 24.3376 28.5838 24.8804 28.5838C25.2889 28.5838 25.6183 28.4953 25.8683 28.3185C26.1244 28.1416 26.3318 27.9251 26.4904 27.669L28.5485 28.5106C28.2924 29.2912 27.8686 29.8736 27.277 30.2578C26.6916 30.642 25.8866 30.8341 24.8621 30.8341C23.6241 30.8341 22.624 30.4499 21.8617 29.6815C21.0994 28.907 20.7182 27.852 20.7182 26.5164V26.2694C20.7182 24.9643 21.1025 23.9245 21.8708 23.15C22.6392 22.3694 23.6241 21.9791 24.8255 21.9791ZM24.7157 24.1929C24.1852 24.1929 23.7491 24.3697 23.4076 24.7234C23.21 24.9318 23.0706 25.1636 22.9894 25.4186H26.4537C26.4476 24.9795 26.3379 24.8179 26.1062 24.5679C25.8744 24.3178 25.4109 24.1929 24.7157 24.1929Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFF7E5"/>
 <path d="M43.2146 21.9791C44.8611 21.9791 46.1509 22.3542 47.084 23.1043C48.0231 23.8483 48.4927 24.8637 48.4927 26.1504V27.0561H40.4193C40.5385 27.373 40.7811 27.6261 41.1472 27.8154C41.696 28.0898 42.4431 28.227 43.3884 28.227C43.925 28.227 44.3854 28.1538 44.7696 28.0075C45.1538 27.855 45.4649 27.6537 45.7027 27.4037L48.4012 28.227C48.0414 29.1174 47.459 29.776 46.654 30.2029C45.8491 30.6237 44.7574 30.8341 43.3792 30.8341C41.5619 30.8341 40.1318 30.453 39.089 29.6906C38.0462 28.9222 37.5248 27.8703 37.5248 26.5347V26.2419C37.5248 24.9308 38.0462 23.894 39.089 23.1317C40.1379 22.3633 41.5131 21.9791 43.2146 21.9791ZM43.0225 24.5404C42.2236 24.5404 41.5741 24.6777 41.074 24.9521C40.7827 25.114 40.5773 25.2939 40.4578 25.4918H45.7118C45.7118 25.3133 45.5471 25.0832 45.2178 24.8698C44.8885 24.6502 44.1567 24.5404 43.0225 24.5404Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFF7E5"/>
@@ -2850,14 +2855,17 @@ const defaultFloor=()=> {
 function save(){try{reconcile(fromDisk());localStorage.setItem(storageKey,JSON.stringify(state));saved=true}catch{saved=false}}
 function scheduleClock(){
  clearTimeout(clockJob)
- if(reviewMode)return
- const until=opensAt+(day+1)*oneDay-calendarTime()
- clockJob=setTimeout(checkDay,day<6?Math.min(Math.max(until+30,60),30000):60000)
+ const now=calendarTime()
+ const midnight=opensAt-releaseHour*3600000+(civilDay()+1)*oneDay
+ const nextDate=inTelegram&&civilDay()<6?midnight-now:Infinity
+ const nextCheck=reviewMode?Infinity:day<6?Math.min(opensAt+(day+1)*oneDay-now,30000):60000
+ const wait=Math.min(nextCheck,nextDate)
+ if(Number.isFinite(wait))clockJob=setTimeout(checkDay,Math.max(60,Math.min(wait+30,86400000)))
 }
 function checkDay(){
  if(!begun)return
  let n=dateFloor()
- if(day===n&&!reviewMode&&day>=0&&mode==='house'&&!todayEl.textContent.startsWith(items[civilDay()].date))markHeader()
+ if(day===n)markHeader()
  if(day!==n){
   const old=day;day=n
   if($('#shareDialog').open)$('#shareDialog').close()
@@ -2890,8 +2898,12 @@ async function syncTime(){
 let viaAlbum=false, replaying=false, beforeHome=null, resetting=false, scrollingBack=false, directLink=false
 function markHeader(){
  const inLevel=mode==='game'||mode==='facts'
- todayEl.textContent=day<0?'25–31 декабря 2026':(inLevel?items[current].date:items[reviewMode?getDay():civilDay()].date)+'  /  Пройдено '+visible()+' из 7'
+ const index=inLevel?current:reviewMode&&!inTelegram?getDay():civilDay()
+ const date=items[index].date
+ const label=inTelegram?date:day<0?'25–31 декабря 2026':date+'  /  Пройдено '+visible()+' из 7'
+ if(todayEl.textContent!==label)todayEl.textContent=label
 }
+if(inTelegram)markHeader()
 
 
 const button=(label,id,cls='',attr='')=>'<button type="button" class="ui '+cls+'" data-do="'+id+'" '+attr+'>'+label+'</button>'
