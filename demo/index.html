@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-version="dom-25.12-v26" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="../assets/rs-news-sans.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
+<html data-version="dom-25.12-v27" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="../assets/rs-news-sans.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
 <script>
 const launchFragment=location.hash
 const tgParams=new URLSearchParams(launchFragment.slice(1))
@@ -25,7 +25,7 @@ const tgReady=new Promise(resolve=>{
 :root{--red:#a62e2c;--cream:#fff9eb;--ink:#182d44;--border:clamp(9px,1.4vw,18px);--home:min(84vw,52vh,474px);--room:calc(var(--home)*.523);--snow:#fffdf8;--roof:calc(var(--room)*1.21);--entry:calc(var(--room)*.98)}
 button,a{font:inherit;cursor:pointer;touch-action:manipulation}button{color:inherit;border:none;padding:0;background:none}button:focus-visible,a:focus-visible{outline:3px solid #f97752;outline-offset:2px}button:active{transform:scale(.98)}strong,b,h1,h2,h3{font-weight:800}button,a,summary{user-select:none}a{color:inherit;text-underline-offset:3px}
 [hidden]{display:none!important}body{padding:max(5px,env(safe-area-inset-top)) var(--border) 0;display:flex;flex-direction:column}header,footer{display:flex;align-items:center;justify-content:space-between;flex:none}
-header{height:clamp(54px,8.3vh,78px);padding:0 2px 5px;gap:10px}header>svg{width:clamp(50px,7.3vh,71px);height:auto}header div{display:grid;gap:2px}header b{font-size:clamp(17px,2.7vh,27px);line-height:1.06;letter-spacing:-.045em}header small{font-size:clamp(10px,1.48vh,14px);font-weight:500}
+header{height:clamp(54px,8.3vh,78px);padding:0 2px 5px;gap:10px}header>a{width:clamp(50px,7.3vh,71px);height:auto}header div{display:grid;gap:2px}header b{font-size:clamp(17px,2.7vh,27px);line-height:1.06;letter-spacing:-.045em}header small{font-size:clamp(10px,1.48vh,14px);font-weight:500}
 main{position:relative;isolation:isolate;flex:1;min-height:0;overflow:hidden;background:linear-gradient(var(--sky0),var(--sky1) 68%,var(--sky2))}
 #city,#snow,.haze,#burst{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #city svg{width:100%;height:100%}#snow{z-index:5}#burst{z-index:1}#scape{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;z-index:2;touch-action:pan-y;scroll-behavior:auto;outline:none}#scape::-webkit-scrollbar{display:none}
@@ -414,7 +414,7 @@ body{font-family:var(--rs-stack);height:100dvh;max-width:540px;margin:0 auto;--i
 html{background:radial-gradient(ellipse at 35% 32%,#2c506b,#0c1b2e 95%)}
 header{height:clamp(53px,7.65dvh,69px);padding-inline:4px}
 header b{font-size:clamp(16px,4.93vw,22px);line-height:1.08;letter-spacing:-.038em;font-weight:750;text-wrap:balance}
-header small{font-size:13px;line-height:1.35}header>svg{flex:none;width:clamp(42px,14vw,60px)}
+header small{font-size:13px;line-height:1.35}header>a{flex:none;width:clamp(42px,14vw,60px)}
 #paper{opacity:.031}
 #tools{top:9px;gap:6px}#tools .utility{background:#122b45ee;box-shadow:0 2px 9px #09233c30;font-size:13px;min-height:40px}#tools #help,#tools #audio{width:40px;min-width:40px}#tools #week{background:#a42b26}
 #goUp{min-width:96px}#nav button{font-size:16px}
@@ -792,7 +792,7 @@ body.pause *{animation-play-state:paused!important;transition:none!important}
 }
 body{font-family:var(--rs-stack);--cream:#fff9eb;--navy:#142f49;--green:#096353}
 header #shareOpen{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:#842421;order:1}
-header>svg{order:2;width:52px}
+header>a{order:2;width:52px}
 header>div{flex:1}
 header b{font-family:var(--rs-stack);font-weight:750;letter-spacing:-.03em;font-size:clamp(15px,4.9vw,23px)}
 header small{font-size:12px}
@@ -932,7 +932,7 @@ footer .demo{width:100%;display:flex;font-size:13px;justify-content:space-betwee
  #dock .brief strong{font-size:15px}
  #dock .brief small{font-size:13px}
  header #shareOpen{width:36px;height:36px}
- header>svg{width:42px}
+ header>a{width:42px}
  .things{gap:4px;margin-top:7px}
  .ui.primary{min-height:44px}
 }
@@ -968,8 +968,8 @@ header #shareOpen{width:auto;height:44px;min-width:82px;display:flex;align-items
 header #shareOpen svg{width:18px;height:18px}
 header>div{min-width:0}
 header b{font-size:clamp(15px,4.55vw,23px)}
-@media(max-width:404px){header>svg{width:43px}header #shareOpen{flex-direction:column;gap:2px;font-size:11px;min-width:76px;padding:0 5px}header #shareOpen svg{height:20px;width:20px}}
-@media(max-width:359px){header{gap:5px}header small{font-size:10.3px}header>svg{width:37px}header b{font-size:4.45vw}header #shareOpen{font-size:10.7px;min-width:70px}}
+@media(max-width:404px){header>a{width:43px}header #shareOpen{flex-direction:column;gap:2px;font-size:11px;min-width:76px;padding:0 5px}header #shareOpen svg{height:20px;width:20px}}
+@media(max-width:359px){header{gap:5px}header small{font-size:10.3px}header>a{width:37px}header b{font-size:4.45vw}header #shareOpen{font-size:10.7px;min-width:70px}}
 #shareDialog{padding:14px 17px 16px;overscroll-behavior:contain}
 #shareDialog .shareHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
 #shareDialog h2{font-size:clamp(20px,5.6vw,24px);margin:0}
@@ -1208,7 +1208,7 @@ body{
  body{max-width:880px}
  header{max-width:100%;height:49px}
  header b{font-size:17px}
- header>svg{width:46px}
+ header>a{width:46px}
  #building{margin-left:calc(24% - var(--home)/2)}
  #dock{width:45%;max-height:calc(100% - 62px);overflow:auto;right:9px;left:auto;bottom:6px;transform:none}
  .roofG #dock{max-height:calc(100% - 14px)}
@@ -1701,7 +1701,7 @@ body.pause #house .residents *{animation-play-state:paused!important}
 #tools #audio:focus-visible,header #audio:focus-visible{outline:2px solid #ffe58b;outline-offset:2px}
 header #audio{order:2;border:1px solid #ffffff40;background:#842421}
 header #shareOpen{order:1;flex:none}
-header>svg{order:3;flex:none}
+header>a{order:3;flex:none}
 header>div{flex:1 1 0;min-width:0;grid-template-columns:minmax(0,1fr);container-type:inline-size}
 header b,header small{white-space:nowrap}
 header.guiding #shareOpen,header.guiding #audio,html:not(.tgApp) header.guiding #date{display:none!important}
@@ -1713,7 +1713,7 @@ header.guiding b{font-size:clamp(16px,5.3vw,23px)}
 }
 @media(max-width:380px){
  header{gap:4px;padding-inline:1px}
- header>svg{width:11vw}
+ header>a{width:11vw}
 }
 @supports (font-size:1cqi){
  header b{font-size:min(21px,9.2cqi)}
@@ -2042,9 +2042,14 @@ header b,header.guiding b,#page #grafSheet.intro .guideCopy h1,#page #grafSheet 
 #artSurface.magnified{cursor:zoom-out}
 #artSurface.panning{cursor:grabbing}
 #artSurface .dailyPlate,#artSurface .dailyPlate>svg{display:block;width:100%;height:auto;pointer-events:none;border-radius:0}
+header #channelLink{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:6px;text-decoration:none}
+header #channelLink>svg{display:block;width:100%;height:auto;pointer-events:none}
+@media(max-width:380px){header #channelLink>svg{max-width:11vw}}
+header #channelLink:focus-visible{outline:2px solid #ffe58b;outline-offset:1px}
+header #channelLink:active{opacity:.78}
 </style>
 <svg id="paperLibrary" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><image id="print-supper" width="432" height="540" href="../assets/supper.png"/><image id="print-night" width="1200" height="800" preserveAspectRatio="none" href="../assets/night.webp"/><image id="print-suite" width="1254" height="1254" href="../assets/suite.webp"/><image id="print-cats" width="1774" height="887" href="../assets/cats.webp"/><image id="print-opening" width="1774" height="887" href="../assets/opening.webp"/><image id="print-guideCall" width="1254" height="1254" href="../assets/guideCall.webp"/><image id="print-rooms" width="1254" height="1254" href="../assets/rooms.webp"/><image id="print-tree" width="1354" height="1161" href="../assets/tree.webp"/><image id="print-still" width="1254" height="1254" href="../assets/still.webp"/><image id="print-foyer" width="1774" height="887" href="../assets/foyer.webp"/><image id="print-doubles" width="1774" height="887" href="../assets/doubles.webp"/><radialGradient id="jewel0" cx="66%" cy="28%" r=".79"><stop stop-color="#ff9873"/><stop offset="58%" stop-color="#ed4530"/><stop offset="1" stop-color="#931c2a"/></radialGradient><radialGradient id="jewel1" cx="66%" cy="28%" r=".79"><stop stop-color="#fff089"/><stop offset="58%" stop-color="#ffc13d"/><stop offset="1" stop-color="#cd650e"/></radialGradient><radialGradient id="jewel2" cx="66%" cy="28%" r=".79"><stop stop-color="#89c8e5"/><stop offset="58%" stop-color="#3077bf"/><stop offset="1" stop-color="#13345d"/></radialGradient><pattern id="fleck" width="96" height="96" patternUnits="userSpaceOnUse"><image id="grainTile" width="96" height="96"/></pattern></defs></svg>
-<header class="guiding"><div><b>Кот Граф и Новый год</b><small id="date"></small></div><svg width="51" height="34" viewBox="0 0 51 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+<header class="guiding"><div><b>Кот Граф и Новый год</b><small id="date"></small></div><button id="shareOpen" aria-label="Поделиться с другом" title="Поделиться с другом"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M6 12H4v9h16v-9h-2"/></svg><span>Поделиться</span></button><a id="channelLink" href="https://t.me/infact_russia" target="_blank" rel="noopener noreferrer" aria-label="Открыть канал «На самом деле» в Telegram" title="Канал «На самом деле» в Telegram"><svg aria-hidden="true" focusable="false" width="51" height="34" viewBox="0 0 51 34" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M18.7332 27.8337H20.3066V33.0753H16.6841V30.6054H7.47257V33.0753H3.84098V27.8337H5.17924C5.2499 27.6497 5.31608 27.4393 5.37776 27.2025C5.53632 26.617 5.64307 25.8882 5.69795 25.0161L5.826 22.2444H18.7332V27.8337ZM8.82642 25.3546C8.78983 26.1047 8.6953 26.7725 8.54284 27.358C8.49783 27.5362 8.45218 27.6947 8.40602 27.8337H14.9644V25.0161H8.82642V25.3546Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFF7E5"/>
 <path d="M24.8255 21.9791C25.9903 21.9791 26.9173 22.3542 27.6064 23.1043C28.2955 23.8483 28.6369 24.8637 28.6309 26.1504V27.0744H22.9533C23.0324 27.482 23.2082 27.8113 23.4808 28.0623C23.8711 28.4099 24.3376 28.5838 24.8804 28.5838C25.2889 28.5838 25.6183 28.4953 25.8683 28.3185C26.1244 28.1416 26.3318 27.9251 26.4904 27.669L28.5485 28.5106C28.2924 29.2912 27.8686 29.8736 27.277 30.2578C26.6916 30.642 25.8866 30.8341 24.8621 30.8341C23.6241 30.8341 22.624 30.4499 21.8617 29.6815C21.0994 28.907 20.7182 27.852 20.7182 26.5164V26.2694C20.7182 24.9643 21.1025 23.9245 21.8708 23.15C22.6392 22.3694 23.6241 21.9791 24.8255 21.9791ZM24.7157 24.1929C24.1852 24.1929 23.7491 24.3697 23.4076 24.7234C23.21 24.9318 23.0706 25.1636 22.9894 25.4186H26.4537C26.4476 24.9795 26.3379 24.8179 26.1062 24.5679C25.8744 24.3178 25.4109 24.1929 24.7157 24.1929Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFF7E5"/>
 <path d="M43.2146 21.9791C44.8611 21.9791 46.1509 22.3542 47.084 23.1043C48.0231 23.8483 48.4927 24.8637 48.4927 26.1504V27.0561H40.4193C40.5385 27.373 40.7811 27.6261 41.1472 27.8154C41.696 28.0898 42.4431 28.227 43.3884 28.227C43.925 28.227 44.3854 28.1538 44.7696 28.0075C45.1538 27.855 45.4649 27.6537 45.7027 27.4037L48.4012 28.227C48.0414 29.1174 47.459 29.776 46.654 30.2029C45.8491 30.6237 44.7574 30.8341 43.3792 30.8341C41.5619 30.8341 40.1318 30.453 39.089 29.6906C38.0462 28.9222 37.5248 27.8703 37.5248 26.5347V26.2419C37.5248 24.9308 38.0462 23.894 39.089 23.1317C40.1379 22.3633 41.5131 21.9791 43.2146 21.9791ZM43.0225 24.5404C42.2236 24.5404 41.5741 24.6777 41.074 24.9521C40.7827 25.114 40.5773 25.2939 40.4578 25.4918H45.7118C45.7118 25.3133 45.5471 25.0832 45.2178 24.8698C44.8885 24.6502 44.1567 24.5404 43.0225 24.5404Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFF7E5"/>
@@ -2056,7 +2061,7 @@ header b,header.guiding b,#page #grafSheet.intro .guideCopy h1,#page #grafSheet 
 <path d="M45.4292 18.3431H45.4405L47.6372 15.6476H51V21.0104H48.7638V18.242C48.7638 18.1521 48.7713 18.0567 48.7864 17.9556H48.7581C48.7317 18.0492 48.6977 18.1278 48.6562 18.1915C48.6147 18.2514 48.5637 18.3169 48.5033 18.388L46.5275 21.0104H44.4611L42.4852 18.4104C42.4362 18.358 42.3871 18.2963 42.338 18.2252C42.2927 18.154 42.255 18.0642 42.2248 17.9556H42.2135C42.2173 18.0454 42.221 18.126 42.2248 18.1971C42.2286 18.2682 42.2305 18.3487 42.2305 18.4385V21.0104H39.9772V15.6476H43.2495L45.4292 18.3431Z" fill="#FFF7E5"/>
 <path d="M37.9748 1.93386C39.2907 1.93386 40.2954 2.26728 40.9889 2.93412C41.6913 3.60096 42.0425 4.69012 42.0425 6.20162V11.523C42.0425 12.0476 42.0914 12.55 42.1892 13.0301C42.2959 13.5102 42.4471 13.9103 42.6427 14.2304V14.4304H39.5619C39.4374 14.2348 39.344 13.9948 39.2818 13.7102C39.2284 13.4257 39.1795 13.1412 39.1351 12.8567C38.9395 13.2835 38.5038 13.6836 37.8281 14.057C37.1523 14.4216 36.4588 14.6038 35.7475 14.6038C34.7695 14.6038 34.0226 14.2926 33.507 13.6703C32.9913 13.0479 32.7334 12.1409 32.7334 10.9495C32.7334 9.69586 33.098 8.6956 33.827 7.94875C34.5561 7.193 35.4719 6.81512 36.5744 6.81512H38.9083V6.06825C38.9083 5.57036 38.7928 5.20138 38.5616 4.96131C38.3393 4.72125 38.0326 4.6012 37.6413 4.6012C37.3035 4.6012 36.9879 4.69901 36.6945 4.89461C36.401 5.09021 36.2543 5.41919 36.2543 5.88152V6.34832L33.4269 6.32164V5.78818C33.4269 4.59676 33.8404 3.65871 34.6673 2.97409C35.503 2.28059 36.6055 1.93386 37.9748 1.93386ZM37.7347 9.22907C37.1657 9.22908 36.7078 9.34468 36.361 9.57585C36.0232 9.79813 35.8542 10.1716 35.8542 10.6961C35.8542 11.1318 35.9698 11.4563 36.201 11.6697C36.4321 11.8742 36.7078 11.9765 37.0278 11.9765C37.4457 11.9765 37.8636 11.8165 38.2815 11.4964C38.6994 11.1674 38.9083 10.7406 38.9083 10.216V9.22907H37.7347Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFF7E5"/>
 <path d="M14.2037 4.56117H27.3672V0H31.8084V14.4304H27.3672V9.37578H14.2037V14.4304H9.76258V0H14.2037V4.56117Z" fill="#FFF7E5"/>
-</svg><button id="shareOpen" aria-label="Поделиться с другом" title="Поделиться с другом"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M6 12H4v9h16v-9h-2"/></svg><span>Поделиться</span></button></header>
+</svg></a></header>
 <main>
 <div id="city" aria-hidden="true"><div id="skyLayer"></div><div id="distantLayer"></div><div id="streetLayer"></div></div><canvas id="burst"></canvas>
 <div id="scape" tabindex="0" aria-label="Семь этажей. Листай дом, чтобы увидеть крышу и подъезд">
@@ -4462,6 +4467,18 @@ window.addEventListener('storage',e=>{
  if(mode==='album')album()
  if(mode==='facts')box.querySelector('.actions').outerHTML=reportActions(current)
  markHeader()
+})
+$('#channelLink').addEventListener('click',event=>{
+ if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+ if(mode==='game'&&!waiting){stash();restartTime()}
+ const app=window.Telegram?.WebApp
+ if(!inTelegram||!app?.openTelegramLink)return
+ try{
+  app.openTelegramLink(event.currentTarget.href)
+  event.preventDefault()
+ }catch{
+  // Keep the ordinary HTTPS link available on older clients.
+ }
 })
 $('#shareOpen').onclick=()=>{if(!waiting){share();navState()}}
 for(const el of [$('#shareDialog'),$('#confirmAgain')]){
