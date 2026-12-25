@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-version="dom-25.12-v22" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="../assets/rs-news-sans.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
+<html data-version="dom-25.12-v23" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="../assets/rs-news-sans.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
 <script>
 const tgParams=new URLSearchParams(location.hash.slice(1))
 const inTelegram=tgParams.has('tgWebAppVersion')||tgParams.has('tgWebAppData')||tgParams.has('tgWebAppPlatform')||!!window.TelegramWebviewProxy||!!window.Telegram?.WebApp?.initData
@@ -1978,9 +1978,10 @@ header b,header.guiding b,#page #grafSheet.intro .guideCopy h1,#page #grafSheet 
 #house .emptyFlat{pointer-events:none;filter:saturate(.38);opacity:.92}
 /* Telegram already displays the title in its native bar. */
 .tgApp header b{display:none}
-.tgApp header #date{font-size:min(var(--title,var(--heading)),15cqi);font-weight:700;letter-spacing:-.012em;line-height:1.1}
+.tgApp header #date{font-size:var(--copy);line-height:1.25}
+#page #grafSheet #factArt img.dailyPlate{height:auto;min-width:0;border-radius:0}
 </style>
-<svg id="paperLibrary" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><image id="print-services" width="432" height="540" href="../assets/services.png"/><image id="print-supper" width="432" height="540" href="../assets/supper.png"/><image id="print-night" width="1200" height="800" preserveAspectRatio="none" href="../assets/night.webp"/><image id="print-suite" width="1254" height="1254" href="../assets/suite.webp"/><image id="print-cats" width="1774" height="887" href="../assets/cats.webp"/><image id="print-opening" width="1774" height="887" href="../assets/opening.webp"/><image id="print-guideCall" width="1254" height="1254" href="../assets/guideCall.webp"/><image id="print-rooms" width="1254" height="1254" href="../assets/rooms.webp"/><image id="print-tree" width="1354" height="1161" href="../assets/tree.webp"/><image id="print-still" width="1254" height="1254" href="../assets/still.webp"/><image id="print-foyer" width="1774" height="887" href="../assets/foyer.webp"/><image id="print-doubles" width="1774" height="887" href="../assets/doubles.webp"/><radialGradient id="jewel0" cx="66%" cy="28%" r=".79"><stop stop-color="#ff9873"/><stop offset="58%" stop-color="#ed4530"/><stop offset="1" stop-color="#931c2a"/></radialGradient><radialGradient id="jewel1" cx="66%" cy="28%" r=".79"><stop stop-color="#fff089"/><stop offset="58%" stop-color="#ffc13d"/><stop offset="1" stop-color="#cd650e"/></radialGradient><radialGradient id="jewel2" cx="66%" cy="28%" r=".79"><stop stop-color="#89c8e5"/><stop offset="58%" stop-color="#3077bf"/><stop offset="1" stop-color="#13345d"/></radialGradient><pattern id="fleck" width="96" height="96" patternUnits="userSpaceOnUse"><image id="grainTile" width="96" height="96"/></pattern></defs></svg>
+<svg id="paperLibrary" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><image id="print-supper" width="432" height="540" href="../assets/supper.png"/><image id="print-night" width="1200" height="800" preserveAspectRatio="none" href="../assets/night.webp"/><image id="print-suite" width="1254" height="1254" href="../assets/suite.webp"/><image id="print-cats" width="1774" height="887" href="../assets/cats.webp"/><image id="print-opening" width="1774" height="887" href="../assets/opening.webp"/><image id="print-guideCall" width="1254" height="1254" href="../assets/guideCall.webp"/><image id="print-rooms" width="1254" height="1254" href="../assets/rooms.webp"/><image id="print-tree" width="1354" height="1161" href="../assets/tree.webp"/><image id="print-still" width="1254" height="1254" href="../assets/still.webp"/><image id="print-foyer" width="1774" height="887" href="../assets/foyer.webp"/><image id="print-doubles" width="1774" height="887" href="../assets/doubles.webp"/><radialGradient id="jewel0" cx="66%" cy="28%" r=".79"><stop stop-color="#ff9873"/><stop offset="58%" stop-color="#ed4530"/><stop offset="1" stop-color="#931c2a"/></radialGradient><radialGradient id="jewel1" cx="66%" cy="28%" r=".79"><stop stop-color="#fff089"/><stop offset="58%" stop-color="#ffc13d"/><stop offset="1" stop-color="#cd650e"/></radialGradient><radialGradient id="jewel2" cx="66%" cy="28%" r=".79"><stop stop-color="#89c8e5"/><stop offset="58%" stop-color="#3077bf"/><stop offset="1" stop-color="#13345d"/></radialGradient><pattern id="fleck" width="96" height="96" patternUnits="userSpaceOnUse"><image id="grainTile" width="96" height="96"/></pattern></defs></svg>
 <header class="guiding"><div><b>Кот Граф и Новый год</b><small id="date"></small></div><svg width="51" height="34" viewBox="0 0 51 34" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M18.7332 27.8337H20.3066V33.0753H16.6841V30.6054H7.47257V33.0753H3.84098V27.8337H5.17924C5.2499 27.6497 5.31608 27.4393 5.37776 27.2025C5.53632 26.617 5.64307 25.8882 5.69795 25.0161L5.826 22.2444H18.7332V27.8337ZM8.82642 25.3546C8.78983 26.1047 8.6953 26.7725 8.54284 27.358C8.49783 27.5362 8.45218 27.6947 8.40602 27.8337H14.9644V25.0161H8.82642V25.3546Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFF7E5"/>
 <path d="M24.8255 21.9791C25.9903 21.9791 26.9173 22.3542 27.6064 23.1043C28.2955 23.8483 28.6369 24.8637 28.6309 26.1504V27.0744H22.9533C23.0324 27.482 23.2082 27.8113 23.4808 28.0623C23.8711 28.4099 24.3376 28.5838 24.8804 28.5838C25.2889 28.5838 25.6183 28.4953 25.8683 28.3185C26.1244 28.1416 26.3318 27.9251 26.4904 27.669L28.5485 28.5106C28.2924 29.2912 27.8686 29.8736 27.277 30.2578C26.6916 30.642 25.8866 30.8341 24.8621 30.8341C23.6241 30.8341 22.624 30.4499 21.8617 29.6815C21.0994 28.907 20.7182 27.852 20.7182 26.5164V26.2694C20.7182 24.9643 21.1025 23.9245 21.8708 23.15C22.6392 22.3694 23.6241 21.9791 24.8255 21.9791ZM24.7157 24.1929C24.1852 24.1929 23.7491 24.3697 23.4076 24.7234C23.21 24.9318 23.0706 25.1636 22.9894 25.4186H26.4537C26.4476 24.9795 26.3379 24.8179 26.1062 24.5679C25.8744 24.3178 25.4109 24.1929 24.7157 24.1929Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFF7E5"/>
@@ -3957,9 +3958,11 @@ function landscape(j,x,y,w,h){
 }
 function dailyArt(j){
  const d=items[j].data,r=pressRed,n=pressNavy,green=pressGreen,ink=pressInk
+ const label=d.map(row=>row.join(' ')).join('. ').replaceAll('"','&quot;')
+ if(j===0)return '<img class="dailyPlate" width="1638" height="2048" draggable="false" src="../assets/services-25.webp" alt="'+label+'">'
  const fx=(x,y,t,size,max=366,c=ink,weight=600,align='start')=>textFit(x,y,t,size,max,c,weight,align)
  const lines=(x,y,list,dy,size,color=ink,weight=500,max=366)=>list.map((v,i)=>fx(x,y+dy*i,v,size,max,color,weight)).join('')
- const start=(j===0||j===2)?2:3
+ const start=j===2?2:3
  const rows=d.slice(start,-1)
  const vals=rows.map(row=>parseFloat(String(row[1]).replace('х','').replace(',','.')))
  const max=Math.max(...vals)
@@ -3972,15 +3975,6 @@ function dailyArt(j){
    const str=j===2?vals[i].toLocaleString('ru-RU').replace(/^1047$/,'1 047'):j===4?'+'+vals[i]+'%':vals[i].toFixed(3).replace('.',',')
    return fx(31,center+6,name,18.8,w-43,ink,600)+rail(w,center-6,(j===6?310:j===4?319:330)-w,12,i)+fx(400,center+7,str,21,j===6?78:64,i?n:r,800,'end')
   }).join('')
- }
- if(j===0){
-  a+=lines(30,90,d[0][0].split(/ (?=на )/),28,28,r,770,372)+fx(31,143,'Ноябрь 2026 года к ноябрю 2025 года',17.6,365,ink,500)
-  a+=rows.map(([name,value],i)=>{
-   let y=159+i*73
-   return plate('services',27,y-2,62,62,32,163+i*76,64,64)+fx(98,y+20,name,18,302,ink,700)+
-     rail(98,y+35,222,13,i)+fx(400,y+51,value.replace('х','×'),26,74,i?n:r,900,'end')
-  }).join('')
-  a+=fx(31,470,'Уборка – генеральная. Значения округлены до десятых',15,367,'#495970',500)
  }
  if(j===1){
   a+=lines(30,91,d[0][0].split(/ (?=для )/),29,28,r,770,372)+plate('supper',46,127,338,131,50,78,335,144)
@@ -4020,7 +4014,7 @@ function dailyArt(j){
   a+=fx(31,242,'Кассовые сборы, млрд рублей',18,367,n,700)+cityRows(267,25,96)
  }
  a+=ln('M31 489H401','#d4d8da',1.35)+fx(31,512,source,15,369,'#46556c',500)
- const label=d.map(row=>row.join(' ')).join('. ').replaceAll('"','&quot;')
+
  return '<span class="dailyPlate" role="img" aria-label="'+label+'">'+svg(432,540,a,'xMidYMid meet')+'</span>'
 }
 
