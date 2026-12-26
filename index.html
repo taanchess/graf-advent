@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-version="dom-25.12-v33" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="assets/rs-news-sans-roman.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
+<html data-version="dom-25.12-v34" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="assets/rs-news-sans-roman.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
 <script>
 const launchFragment=location.hash
 const tgParams=new URLSearchParams(launchFragment.slice(1))
@@ -3540,6 +3540,38 @@ function askForWriteAccess(tg){
   else proceed(false)
  }catch{proceed(false)}
 }
+// Each Telegram account counts once per Moscow calendar day. No dependency on notification permissions.
+function observeVisits(tg){
+ if(reviewMode||!inTelegram||!tg.initData)return
+ const fields=new URLSearchParams(tg.initData)
+ if(!fields.get('signature')||!fields.get('user')||!fields.get('auth_date'))return
+ fields.delete('hash')
+ const payload=fields.toString()
+ let counted='',active=false,retries=0
+ async function visit(){
+  const day=new Date(calendarTime()+10800000).toISOString().slice(0,10)
+  if(document.hidden||tg.isActive===false||active||counted===day)return
+  active=true
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),8500)
+  let retry=false
+  try{
+   const response=await fetch('https://graf-events-26dec.coralridge32768.chatgpt.site/visit',{
+    method:'POST',body:payload,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',
+    keepalive:true,redirect:'error',signal:controller.signal
+   })
+   if(response.status===204){counted=day;retries=0}
+   else if(response.status>=500||response.status===429)retry=true
+  }catch{retry=true}
+  finally{clearTimeout(timer);active=false}
+  if(retry&&retries<2)setTimeout(visit,[3500,14000][retries++])
+ }
+ document.addEventListener('visibilitychange',visit)
+ window.addEventListener('online',visit)
+ window.addEventListener('pageshow',visit)
+ try{tg.onEvent('activated',visit)}catch{}
+ visit()
+}
 function boot(){
  day=dateFloor();begun=true
  const first=!state.welcome
@@ -3561,6 +3593,7 @@ function boot(){
   protectSwipes(tg)
   try{tg.onEvent('activated',()=>protectSwipes(tg))}catch{}
   try{askForWriteAccess(tg)}catch{}
+  try{observeVisits(tg)}catch{}
  })
 }
 
