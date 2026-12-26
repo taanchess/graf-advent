@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-version="dom-25.12-v31" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="assets/rs-news-sans-roman.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
+<html data-version="dom-25.12-v33" lang="ru"><head><meta charset="utf-8"><link rel="preload" href="assets/rs-news-sans-roman.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="Помоги коту Графу подготовить дом к Новому году. Семь этажей, семь головоломок и звезда на крыше."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a52d2b">
 <script>
 const launchFragment=location.hash
 const tgParams=new URLSearchParams(launchFragment.slice(1))
@@ -3500,6 +3500,46 @@ function resume(){
  checkDay();restartTime()
  if(syncedAt!==null||location.protocol.startsWith('http'))syncTime()
 }
+// Telegram owns the permission. Remember only that the native dialog has been handled.
+function askForWriteAccess(tg){
+ if(reviewMode||!inTelegram||typeof tg.requestWriteAccess!=='function'||!tg.isVersionAtLeast?.('6.9'))return
+ if(tg.initDataUnsafe?.user?.allows_write_to_pm)return
+ const key='graf_2026_write_prompt'
+ const seen=()=>{try{return localStorage.getItem(key)==='1'}catch{return false}}
+ const remember=()=>{try{localStorage.setItem(key,'1')}catch{}}
+ if(seen())return
+ let cloud
+ try{cloud=tg.CloudStorage}catch{}
+ let checked=false,done=false
+ function show(){
+  if(done||document.hidden||tg.isActive===false)return
+  done=true
+  document.removeEventListener('visibilitychange',show)
+  try{tg.offEvent?.('activated',show)}catch{}
+  if(seen()||tg.initDataUnsafe?.user?.allows_write_to_pm)return
+  try{
+   tg.requestWriteAccess(()=>{
+    // Both answers are final. Never send a message or store the user's choice here.
+    remember()
+    try{cloud?.setItem(key,'1')}catch{}
+   })
+  }catch{} // An unavailable native dialog must never block the game.
+ }
+ function proceed(alreadyAsked){
+  if(checked)return
+  checked=true
+  clearTimeout(limit)
+  if(alreadyAsked){remember();return}
+  document.addEventListener('visibilitychange',show)
+  try{tg.onEvent('activated',show)}catch{}
+  requestAnimationFrame(show)
+ }
+ const limit=setTimeout(()=>proceed(false),1500)
+ try{
+  if(typeof cloud?.getItem==='function')cloud.getItem(key,(err,value)=>proceed(!err&&value==='1'))
+  else proceed(false)
+ }catch{proceed(false)}
+}
 function boot(){
  day=dateFloor();begun=true
  const first=!state.welcome
@@ -3520,6 +3560,7 @@ function boot(){
   try{if(tg.isVersionAtLeast('6.1'))tg.setBackgroundColor('#a52d2b')}catch{}
   protectSwipes(tg)
   try{tg.onEvent('activated',()=>protectSwipes(tg))}catch{}
+  try{askForWriteAccess(tg)}catch{}
  })
 }
 
